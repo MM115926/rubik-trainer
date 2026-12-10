@@ -10,6 +10,12 @@ Desktop app for training Rubik's cube cases, built with Tauri v2 (Rust) and plai
 - Sound effects with a settings toggle
 - Self-hosted update check against a manifest stored in Firestore
 
+## Screenshots
+
+| Train | Exam | Tutorial |
+|-------|------|----------|
+| ![Train](screenshots/train.png) | ![Exam](screenshots/exam.png) | ![Tutorial](screenshots/tutorial.png) |
+
 ## Requirements
 
 - Node.js and Rust (stable), plus the Tauri v2 prerequisites for Windows
