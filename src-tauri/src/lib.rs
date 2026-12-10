@@ -24,7 +24,7 @@ fn oauth_start(state: State<OAuthServer>) -> Result<u16, String> {
         }
     }
     Err(format!(
-        "no se pudo abrir ningún puerto de login ({:?}); cierra la app que los use",
+        "could not open any login port ({:?}); close the app using them",
         OAUTH_PORTS
     ))
 }
@@ -50,8 +50,8 @@ async fn oauth_wait(state: State<'_, OAuthServer>) -> Result<String, String> {
             .unwrap_or("");
         let body = "<!doctype html><html><head><meta charset='utf-8'><title>Rubik</title></head>\
             <body style='font-family:system-ui,sans-serif;background:#0a0a0f;color:#f0f0f5;text-align:center;padding-top:90px'>\
-            <h2 style='color:#7c6fff'>\u{2705} Sesi\u{f3}n iniciada</h2>\
-            <p>Puedes cerrar esta pesta\u{f1}a y volver a la app.</p></body></html>";
+            <h2 style='color:#7c6fff'>\u{2705} Signed in</h2>\
+            <p>You can close this tab and go back to the app.</p></body></html>";
         let resp = format!(
             "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
             body.len(),
@@ -109,7 +109,7 @@ async fn oauth_exchange(
 #[tauri::command]
 async fn fetch_text(url: String) -> Result<String, String> {
     if !url.starts_with("https://open.spotify.com/") {
-        return Err("host no permitido".into());
+        return Err("host not allowed".into());
     }
     let client = reqwest::Client::builder()
         .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -129,7 +129,7 @@ async fn fetch_text(url: String) -> Result<String, String> {
 #[tauri::command]
 async fn download_update(url: String) -> Result<String, String> {
     if !url.starts_with("https://") {
-        return Err("La URL del instalador debe ser https://".into());
+        return Err("The installer URL must be https://".into());
     }
     let client = reqwest::Client::builder()
         .user_agent("rubik-updater")
@@ -138,14 +138,14 @@ async fn download_update(url: String) -> Result<String, String> {
         .map_err(|e| e.to_string())?;
     let resp = client.get(&url).send().await.map_err(|e| e.to_string())?;
     if !resp.status().is_success() {
-        return Err(format!("descarga falló (HTTP {})", resp.status()));
+        return Err(format!("download failed (HTTP {})", resp.status()));
     }
     let bytes = resp.bytes().await.map_err(|e| e.to_string())?;
-    // Un instalador NSIS/PE empieza por "MZ". Si no, el enlace no es un .exe directo.
+    // An NSIS/PE installer starts with "MZ". If not, the link is not a direct .exe.
     if bytes.len() < 2000 || &bytes[0..2] != b"MZ" {
         return Err(
-            "El enlace no apunta a un instalador .exe directo (¿es una página web?). \
-             Usa el enlace directo de descarga del .exe."
+            "The link does not point to a direct .exe installer (is it a web page?). \
+             Use the direct download link of the .exe."
                 .into(),
         );
     }
@@ -160,13 +160,13 @@ async fn download_update(url: String) -> Result<String, String> {
 #[tauri::command]
 fn run_installer(app: tauri::AppHandle, path: String) -> Result<(), String> {
     if !std::path::Path::new(&path).exists() {
-        return Err("instalador no encontrado".into());
+        return Err("installer not found".into());
     }
-    // "/S" = instalación silenciosa NSIS; cierra la app vieja, instala y relanza.
+    // "/S" = NSIS silent install; closes the old app, installs and relaunches.
     let launched = match std::process::Command::new(&path).arg("/S").spawn() {
         Ok(_) => true,
         Err(_) => {
-            // El instalador pide elevación (instalación per-machine). Relanzar con UAC.
+            // The installer asks for elevation (per-machine install). Relaunch with UAC.
             std::process::Command::new("powershell")
                 .args([
                     "-NoProfile",
@@ -180,7 +180,7 @@ fn run_installer(app: tauri::AppHandle, path: String) -> Result<(), String> {
         }
     };
     if !launched {
-        return Err("no se pudo lanzar el instalador".into());
+        return Err("could not launch the installer".into());
     }
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_millis(900));
@@ -195,13 +195,13 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             app.manage(OAuthServer(Mutex::new(None)));
-            // Tras una actualización, la app puede relanzarse minimizada/sin foco:
-            // fuerza mostrarla al frente.
+            // After an update the app may relaunch minimized/unfocused:
+            // force it to the front.
             if let Some(w) = app.get_webview_window("main") {
                 let _ = w.unminimize();
                 let _ = w.show();
                 let _ = w.set_focus();
-                // truco para saltar el bloqueo de primer plano de Windows
+                // trick to get around the Windows foreground lock
                 let _ = w.set_always_on_top(true);
                 let _ = w.set_always_on_top(false);
             }

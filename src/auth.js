@@ -38,7 +38,7 @@ async function pkce() {
 /* ---------- Google sign-in via desktop loopback ---------- */
 async function googleSignIn() {
   if (CFG.googleClientId.startsWith("PASTE_"))
-    throw new Error("Falta googleClientId en auth-config.js");
+    throw new Error("googleClientId is missing in auth-config.js");
   const port = await invoke("oauth_start");
   const redirectUri = `http://127.0.0.1:${port}`;
   const { verifier, challenge } = await pkce();
@@ -57,7 +57,7 @@ async function googleSignIn() {
   const p = new URLSearchParams(query);
   if (p.get("error")) throw new Error("Google: " + p.get("error"));
   const code = p.get("code");
-  if (!code) throw new Error("No se recibió código de Google");
+  if (!code) throw new Error("No code received from Google");
   const idToken = await invoke("oauth_exchange", {
     code,
     codeVerifier: verifier,
@@ -76,7 +76,7 @@ let writeTimer = 0;
 function lsGet(k) { try { return JSON.parse(localStorage.getItem("rk_" + k)); } catch { return null; } }
 function lsSet(k, v) { try { localStorage.setItem("rk_" + k, JSON.stringify(v)); } catch {} }
 
-// perfil: nombre/foto personalizados sobreescriben los de Google
+// profile: custom name/photo override the Google ones
 function profName(){ return cache.profileName || (curUser && curUser.displayName) || ""; }
 function profPhoto(){ return cache.profilePhoto || (curUser && curUser.photoURL) || ""; }
 function userInfo(){ return curUser ? { uid:curUser.uid, name:profName(), email:curUser.email, photo:profPhoto() } : null; }
@@ -86,14 +86,14 @@ async function loadDoc() {
   try {
     const snap = await getDoc(doc(db, "users", curUser.uid));
     cache = snap.exists() ? snap.data() : {};
-  } catch (e) { notify("leer datos (Firestore)", e); cache = {}; }
+  } catch (e) { notify("read data (Firestore)", e); cache = {}; }
 }
 function flushDoc() {
   if (!curUser) return;
   clearTimeout(writeTimer);
   writeTimer = setTimeout(async () => {
     try { await setDoc(doc(db, "users", curUser.uid), cache, { merge: true }); }
-    catch (e) { notify("guardar datos (Firestore)", e); }
+    catch (e) { notify("save data (Firestore)", e); }
   }, 600);
 }
 
@@ -126,12 +126,12 @@ async function ensurePublic(u){
       streak: (cache.streak && cache.streak.current) ? cache.streak.current : 0,
       updatedAt: Date.now(),
     }, { merge:true });
-  }catch(e){ notify("perfil público", e); }
+  }catch(e){ notify("public profile", e); }
 }
 async function syncPublic(stats){
   if(!curUser) return;
   try{ await setDoc(doc(db,"public",curUser.uid), Object.assign({uid:curUser.uid,updatedAt:Date.now()},stats||{}), {merge:true}); }
-  catch(e){ notify("sync público", e); }
+  catch(e){ notify("public sync", e); }
 }
 function pairId(a,b){ return [a,b].sort().join("_"); }
 async function findByCode(code){
@@ -144,14 +144,14 @@ async function listFriendUids(){
   const qs = await getDocs(query(collection(db,"friendships"), where("members","array-contains",curUser.uid)));
   return qs.docs.map(d=> (d.data().members||[]).find(m=>m!==curUser.uid)).filter(Boolean);
 }
-// enviar solicitud por código
+// send a request by code
 async function sendRequest(code){
-  if(!curUser) throw new Error("Inicia sesión primero");
+  if(!curUser) throw new Error("Sign in first");
   const target = await findByCode(code);
-  if(!target) throw new Error("Código no encontrado (¿tu amigo ha iniciado sesión al menos una vez?)");
-  if(target.uid===curUser.uid) throw new Error("Ese es tu propio código");
+  if(!target) throw new Error("Code not found (has your friend signed in at least once?)");
+  if(target.uid===curUser.uid) throw new Error("That is your own code");
   const friends = await listFriendUids();
-  if(friends.includes(target.uid)) throw new Error("Ya sois amigos");
+  if(friends.includes(target.uid)) throw new Error("You are already friends");
   await setDoc(doc(db,"friendRequests", curUser.uid+"_"+target.uid), {
     from:curUser.uid, to:target.uid,
     fromName:curUser.displayName||"", fromPhoto:curUser.photoURL||"", fromCode:cache.friendCode||"",
@@ -168,32 +168,32 @@ async function incomingRequests(){
 async function acceptRequest(req){
   if(!curUser) return;
   await setDoc(doc(db,"friendships", pairId(curUser.uid,req.from)), { members:[curUser.uid,req.from].sort(), ts:Date.now() });
-  try{ await deleteDoc(doc(db,"friendRequests", req.id)); }catch(e){ notify("borrar solicitud", e); }
-  // avisar al que envió la solicitud de que la aceptaste
+  try{ await deleteDoc(doc(db,"friendRequests", req.id)); }catch(e){ notify("delete request", e); }
+  // notify whoever sent the request that you accepted it
   try{ await addDoc(collection(db,"notifications"), {
     to:req.from, from:curUser.uid, fromName:profName(), fromPhoto:profPhoto(),
     type:"accept", ts:Date.now(),
-  }); }catch(e){ notify("notificar", e); }
+  }); }catch(e){ notify("notify", e); }
 }
 async function fetchNotifications(){
   if(!curUser) return [];
   const qs = await getDocs(query(collection(db,"notifications"), where("to","==",curUser.uid)));
   return qs.docs.map(d=>Object.assign({id:d.id}, d.data()));
 }
-async function clearNotification(id){ try{ await deleteDoc(doc(db,"notifications",id)); }catch(e){ notify("borrar aviso", e); } }
-async function rejectRequest(req){ try{ await deleteDoc(doc(db,"friendRequests", req.id)); }catch(e){ notify("borrar solicitud", e); } }
+async function clearNotification(id){ try{ await deleteDoc(doc(db,"notifications",id)); }catch(e){ notify("delete notice", e); } }
+async function rejectRequest(req){ try{ await deleteDoc(doc(db,"friendRequests", req.id)); }catch(e){ notify("delete request", e); } }
 async function removeFriend(uid){
   if(!curUser) return;
   try{ await deleteDoc(doc(db,"friendships", pairId(curUser.uid,uid))); }
-  catch(e){ notify("eliminar amigo", e); throw e; }
+  catch(e){ notify("remove friend", e); throw e; }
 }
 async function setProfile(p){
-  if(!curUser) throw new Error("Inicia sesión primero");
+  if(!curUser) throw new Error("Sign in first");
   if(p.name!=null){ cache.profileName=p.name; lsSet("profileName",p.name); }
   if(p.photo!=null){ cache.profilePhoto=p.photo; lsSet("profilePhoto",p.photo); }
   flushDoc();
   try{ await setDoc(doc(db,"public",curUser.uid),{uid:curUser.uid,name:profName(),photo:profPhoto(),updatedAt:Date.now()},{merge:true}); }
-  catch(e){ notify("guardar perfil",e); }
+  catch(e){ notify("save profile",e); }
   window.dispatchEvent(new CustomEvent("rk-auth",{detail:{user:userInfo()}}));
 }
 
@@ -202,7 +202,7 @@ async function getLeaderboard(){
   const rows=[];
   for(const id of ids){
     try{ const s=await getDoc(doc(db,"public",id)); if(s.exists()) rows.push(Object.assign({me:id===(curUser&&curUser.uid)},s.data())); }
-    catch(e){ notify("leer perfil", e); }
+    catch(e){ notify("read profile", e); }
   }
   return rows;
 }
@@ -210,7 +210,7 @@ async function getLeaderboard(){
 async function touchPresence(){
   if(!curUser) return;
   try{ await setDoc(doc(db,"public",curUser.uid), { lastSeen: Date.now() }, { merge:true }); }
-  catch(e){ /* silencioso: presencia no es crítica */ }
+  catch(e){ /* silent: presence is not critical */ }
 }
 let presenceTimer = 0;
 function startPresence(){
@@ -225,12 +225,12 @@ async function ensureChat(other){
     { members:[curUser.uid, other].sort(), ts:Date.now() }, { merge:true });
 }
 async function sendMessage(other, text){
-  if(!curUser) throw new Error("Inicia sesión");
+  if(!curUser) throw new Error("Sign in");
   text = String(text||"").trim(); if(!text) return;
   await ensureChat(other);
   await addDoc(collection(db,"chats",chatDocId(other),"messages"),
     { from:curUser.uid, text:text.slice(0,2000), ts:Date.now() });
-  // aviso para el destinatario (se mostrará si no tiene el chat abierto)
+  // notice for the recipient (shown if they do not have the chat open)
   try{ await addDoc(collection(db,"notifications"), {
     to:other, from:curUser.uid, fromName:profName(), type:"msg", text:text.slice(0,200), ts:Date.now() }); }catch(e){}
 }
@@ -239,7 +239,7 @@ function watchMessages(other, cb){
   return onSnapshot(qq, snap => cb(snap.docs.map(d=>d.data())), e => notify("chat", e));
 }
 async function sendChatImage(other, dataUrl){
-  if(!curUser) throw new Error("Inicia sesión");
+  if(!curUser) throw new Error("Sign in");
   if(!dataUrl) return;
   await ensureChat(other);
   await addDoc(collection(db,"chats",chatDocId(other),"messages"),
@@ -247,7 +247,7 @@ async function sendChatImage(other, dataUrl){
   try{ await addDoc(collection(db,"notifications"), {
     to:other, from:curUser.uid, fromName:profName(), type:"msg", text:"📷 Foto", ts:Date.now() }); }catch(e){}
 }
-// avisos en vivo (mensajes, aceptaciones, invitaciones a fiesta de música)
+// live notices (messages, acceptances, music party invitations)
 function watchNotifications(cb){
   if(!curUser) return ()=>{};
   const qq = query(collection(db,"notifications"), where("to","==",curUser.uid));
@@ -256,7 +256,7 @@ function watchNotifications(cb){
   }, e => {});
 }
 
-/* ---------- Escuchar música juntos (party) ---------- */
+/* ---------- Listen to music together (party) ---------- */
 function partyDocId(other){ return pairId(curUser.uid, other); }
 async function partyJoin(other){
   await setDoc(doc(db,"parties",partyDocId(other)),
@@ -281,7 +281,7 @@ async function inviteParty(other){
     { to:other, from:curUser.uid, fromName:profName(), type:"party", ts:Date.now() }); }catch(e){}
 }
 
-/* ---------- Chat de voz (WebRTC, señalización por Firestore) ---------- */
+/* ---------- Voice chat (WebRTC, signaling through Firestore) ---------- */
 function callRef(other){ return doc(db,"calls",pairId(curUser.uid,other)); }
 async function callStart(other, offer){
   await setDoc(callRef(other), { members:[curUser.uid,other].sort(), caller:curUser.uid, offer, answer:null, ts:Date.now() });
@@ -315,10 +315,10 @@ const ADMIN_EMAIL = CFG.adminEmail;
 function isAdmin(){ return !!(curUser && ADMIN_EMAIL && curUser.email === ADMIN_EMAIL); }
 async function getAppUpdate(){
   try{ const s = await getDoc(doc(db,"config","appUpdate")); return s.exists() ? s.data() : null; }
-  catch(e){ notify("leer actualización", e); return null; }
+  catch(e){ notify("read update", e); return null; }
 }
 async function setAppUpdate(d){
-  if(!isAdmin()) throw new Error("Solo el administrador puede publicar actualizaciones");
+  if(!isAdmin()) throw new Error("Only the administrator can publish updates");
   await setDoc(doc(db,"config","appUpdate"),
     Object.assign({ ts:Date.now(), by:curUser.email }, d), { merge:true });
 }

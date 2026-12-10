@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -212,25 +212,25 @@
   </div>
   <h1>Rubik <span>/</span> Trainer</h1>
   <div class="mode-switch">
-    <button class="mode-btn active" id="mode-train" onclick="setMode('train')">🎯 Entrenar</button>
-    <button class="mode-btn" id="mode-timer" onclick="setMode('timer')">⏱ Cronómetro</button>
-    <button class="mode-btn" id="mode-exam" onclick="setMode('exam')">📝 Examen</button>
+    <button class="mode-btn active" id="mode-train" onclick="setMode('train')">🎯 Train</button>
+    <button class="mode-btn" id="mode-timer" onclick="setMode('timer')">⏱ Timer</button>
+    <button class="mode-btn" id="mode-exam" onclick="setMode('exam')">📝 Exam</button>
     <button class="mode-btn" id="mode-tutorial" onclick="setMode('tutorial')">🎓 Tutorial</button>
-    <button class="mode-btn" id="mode-social" onclick="setMode('social')">👥 Amigos</button>
-    <button class="mode-btn" id="btn-settings" onclick="settingsToggle()" title="Ajustes">⚙</button>
+    <button class="mode-btn" id="mode-social" onclick="setMode('social')">👥 Friends</button>
+    <button class="mode-btn" id="btn-settings" onclick="settingsToggle()" title="Settings">⚙</button>
   </div>
   <div id="authbar">
     <button id="auth-login" onclick="rkLogin()">
       <svg width="15" height="15" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.5l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C39.9 36.5 44 31 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
-      Iniciar sesión
+      Sign in
     </button>
     <div id="auth-profile" style="display:none">
       <img id="auth-avatar" alt="">
       <span id="auth-name"></span>
-      <button id="auth-logout" onclick="rkLogout()" title="Cerrar sesión">⎋</button>
+      <button id="auth-logout" onclick="rkLogout()" title="Sign out">⎋</button>
     </div>
   </div>
-  <div class="header-right">Cubo 3D real · OLL·PLL·F2L · cronómetro</div>
+  <div class="header-right">Real 3D cube · OLL·PLL·F2L · timer</div>
 </header>
 
 <div class="main">
@@ -241,7 +241,7 @@
       <div id="timer-display">0.00</div>
       <div class="move-indicator">
         <div class="move-badge" id="move-badge">—</div>
-        <div class="move-desc" id="move-desc">Escribe movimientos y pulsa →</div>
+        <div class="move-desc" id="move-desc">Type moves and press →</div>
       </div>
       <div id="scramble-text"></div>
     </div>
@@ -249,17 +249,17 @@
       <div id="trainer-controls">
       <div class="orient-wrap">
         <div class="orient-row">
-          <span class="orient-row-label">Frontal</span>
+          <span class="orient-row-label">Front</span>
           <div class="orient-btns" id="front-btns"></div>
         </div>
         <div class="orient-row">
-          <span class="orient-row-label">Superior</span>
+          <span class="orient-row-label">Top</span>
           <div class="orient-btns" id="top-btns"></div>
         </div>
       </div>
       <div class="input-row">
         <input id="move-input" type="text" placeholder="R U R' U' F2 y Rw2…" autocomplete="off" spellcheck="false">
-        <button class="btn-step" id="btn-step" title="Siguiente (→ / Espacio)">→</button>
+        <button class="btn-step" id="btn-step" title="Next (→ / Space)">→</button>
       </div>
       <div id="seq-preview"></div>
       <div class="prog-wrap">
@@ -267,70 +267,70 @@
         <div class="prog-lbl" id="prog-lbl">0 / 0</div>
       </div>
       <div class="actions">
-        <button class="btn-sm" onclick="prevMove()">← Deshacer</button>
-        <button class="btn-sm green" onclick="completeAll()">⚡ Completar</button>
+        <button class="btn-sm" onclick="prevMove()">← Undo</button>
+        <button class="btn-sm green" onclick="completeAll()">⚡ Complete</button>
         <button class="btn-sm" onclick="autoPlay()" id="btn-auto">▶ Auto</button>
-        <button class="btn-sm" onclick="scramble()">🎲 Mezclar</button>
+        <button class="btn-sm" onclick="scramble()">🎲 Scramble</button>
         <button class="btn-sm red" onclick="resetCube()">✕ Reset</button>
-        <button class="btn-sm" onclick="resetView()" title="Vista frontal/superior">⊹ Vista</button>
+        <button class="btn-sm" onclick="resetView()" title="Front/top view">⊹ View</button>
       </div>
       <div class="speed-row">
-        <label>Velocidad auto</label>
+        <label>Auto speed</label>
         <input type="range" id="speed" min="80" max="1200" step="20" value="450">
         <span class="speed-val" id="speed-val">450 ms</span>
       </div>
       <div class="hint-row">
-        <span class="kbd">→</span><span class="kbd">Espacio</span><span class="hint-txt">siguiente</span>
-        <span class="sep">|</span><span class="kbd">←</span><span class="hint-txt">deshacer</span>
-        <span class="sep">|</span><span class="kbd">Shift</span><span class="hint-txt">+ clic = aplicar</span>
+        <span class="kbd">→</span><span class="kbd">Space</span><span class="hint-txt">next</span>
+        <span class="sep">|</span><span class="kbd">←</span><span class="hint-txt">undo</span>
+        <span class="sep">|</span><span class="kbd">Shift</span><span class="hint-txt">+ click = apply</span>
       </div>
       </div><!-- /trainer-controls -->
 
       <div id="timer-controls">
         <div class="tm-instr" id="tm-instr">
-          Aplica la mezcla con <span class="kbd">→</span> / <span class="kbd">Auto</span> (<span class="kbd">←</span> deshacer). Al terminar, mantén
-          <span class="kbd">A</span>+<span class="kbd">L</span> · <b style="color:#16c050">verde</b> = suelta para empezar ·
-          <span class="kbd">Espacio</span> parar · <span class="kbd">R</span> nueva mezcla
+          Apply the scramble with <span class="kbd">→</span> / <span class="kbd">Auto</span> (<span class="kbd">←</span> undo). When done, hold
+          <span class="kbd">A</span>+<span class="kbd">L</span> · <b style="color:#16c050">green</b> = release to start ·
+          <span class="kbd">Space</span> stop · <span class="kbd">R</span> new scramble
         </div>
         <div id="tm-scramble-controls">
           <div class="actions">
-            <button class="btn-sm" onclick="tmScrPrev()">← Deshacer</button>
+            <button class="btn-sm" onclick="tmScrPrev()">← Undo</button>
             <button class="btn-sm" onclick="tmScrAuto()" id="btn-auto-tm">▶ Auto</button>
-            <button class="btn-sm green" onclick="tmScrNext()">→ Avanzar</button>
-            <button class="btn-sm" onclick="tmScrAll()">⚡ Todo</button>
+            <button class="btn-sm green" onclick="tmScrNext()">→ Advance</button>
+            <button class="btn-sm" onclick="tmScrAll()">⚡ All</button>
           </div>
-          <div class="prog-wrap"><div class="prog-lbl">Mezcla <span id="tm-scr-prog">0 / 0</span></div></div>
+          <div class="prog-wrap"><div class="prog-lbl">Scramble <span id="tm-scr-prog">0 / 0</span></div></div>
         </div>
         <div class="tm-actions">
-          <button class="btn-sm" onclick="newScramble(true)">🎲 Nueva mezcla</button>
-          <button class="btn-sm" onclick="copyScramble()">📋 Copiar</button>
-          <button class="btn-sm red" onclick="resetTimes()">✕ Borrar tiempos</button>
+          <button class="btn-sm" onclick="newScramble(true)">🎲 New scramble</button>
+          <button class="btn-sm" onclick="copyScramble()">📋 Copy</button>
+          <button class="btn-sm red" onclick="resetTimes()">✕ Clear times</button>
         </div>
       </div>
 
       <div id="exam-controls">
         <div class="ex-run-info" id="ex-run-info">—</div>
         <div class="actions">
-          <button class="btn-sm" onclick="examBack()">← Menú</button>
-          <button class="btn-sm" onclick="examSolution()">👁 Ver solución</button>
-          <button class="btn-sm green" onclick="examNext()">Siguiente →</button>
+          <button class="btn-sm" onclick="examBack()">← Menu</button>
+          <button class="btn-sm" onclick="examSolution()">👁 Show solution</button>
+          <button class="btn-sm green" onclick="examNext()">Next →</button>
         </div>
         <div id="exam-step-controls" style="display:none">
           <div class="actions">
-            <button class="btn-sm" onclick="prevMove()">← Deshacer</button>
+            <button class="btn-sm" onclick="prevMove()">← Undo</button>
             <button class="btn-sm" onclick="examAuto()" id="btn-auto-ex">▶ Auto</button>
-            <button class="btn-sm green" onclick="nextMove()">→ Avanzar</button>
-            <button class="btn-sm" onclick="completeAll()">⚡ Todo</button>
+            <button class="btn-sm green" onclick="nextMove()">→ Advance</button>
+            <button class="btn-sm" onclick="completeAll()">⚡ All</button>
           </div>
-          <div class="prog-wrap"><div class="prog-lbl">Solución <span id="ex-step-prog">0 / 0</span></div></div>
+          <div class="prog-wrap"><div class="prog-lbl">Solution <span id="ex-step-prog">0 / 0</span></div></div>
         </div>
       </div>
 
       <div id="tutorial-controls">
         <div class="tut-nav">
-          <button class="btn-sm" onclick="tutPrev()">← Anterior</button>
-          <button class="btn-sm" onclick="tutReplay()">↻ Repetir</button>
-          <button class="btn-sm green" onclick="tutNext()">Siguiente →</button>
+          <button class="btn-sm" onclick="tutPrev()">← Previous</button>
+          <button class="btn-sm" onclick="tutReplay()">↻ Repeat</button>
+          <button class="btn-sm green" onclick="tutNext()">Next →</button>
         </div>
       </div>
     </div>
@@ -338,9 +338,9 @@
 
   <div class="right-panel" id="trainer-panel">
     <div>
-      <div class="panel-title">Movimientos</div>
+      <div class="panel-title">Moves</div>
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('std')">Estándar</button>
+        <button class="tab-btn active" onclick="switchTab('std')">Standard</button>
         <button class="tab-btn" onclick="switchTab('wide')">Wide</button>
         <button class="tab-btn" onclick="switchTab('rot')">x y z</button>
       </div>
@@ -349,43 +349,43 @@
       <div class="tab-content" id="tab-rot"><div class="ngrid" id="grid-rot"></div></div>
     </div>
     <div>
-      <div class="panel-title">Algoritmos · OLL 57 · PLL 21 · F2L 41</div>
+      <div class="panel-title">Algorithms · OLL 57 · PLL 21 · F2L 41</div>
       <div class="tt-tabs">
         <button class="tt-btn active" data-t="oll" onclick="switchTrainer('oll')">OLL</button>
         <button class="tt-btn" data-t="pll" onclick="switchTrainer('pll')">PLL</button>
         <button class="tt-btn" data-t="f2l" onclick="switchTrainer('f2l')">F2L</button>
       </div>
-      <input class="oll-search" id="oll-search" type="text" placeholder="Buscar: número, forma…" autocomplete="off">
+      <input class="oll-search" id="oll-search" type="text" placeholder="Search: number, shape…" autocomplete="off">
       <div class="oll-list" id="oll-list"></div>
     </div>
     <div>
-      <div class="panel-title">Caras</div>
+      <div class="panel-title">Faces</div>
       <div style="margin-top:8px" class="face-legend" id="face-legend"></div>
     </div>
   </div>
 
   <div class="right-panel" id="exam-panel">
     <div class="exam-head">
-      <div class="panel-title">Modo examen</div>
-      <p class="exam-intro">Marca los algoritmos que te sabes. Pulsa <b>Examinar</b> y te forzará casos aleatorios solo de los marcados. Tu selección se guarda.</p>
+      <div class="panel-title">Exam mode</div>
+      <p class="exam-intro">Mark the algorithms you know. Press <b>Start exam</b> and you will get random cases from the marked ones only. Your selection is saved.</p>
       <div class="tt-tabs">
         <button class="tt-btn active" data-e="oll" onclick="examTab('oll')">OLL</button>
         <button class="tt-btn" data-e="pll" onclick="examTab('pll')">PLL</button>
         <button class="tt-btn" data-e="f2l" onclick="examTab('f2l')">F2L</button>
       </div>
       <div class="exam-bar">
-        <span id="exam-count">0 marcados</span>
+        <span id="exam-count">0 marked</span>
         <span class="exam-bar-spacer"></span>
-        <button class="btn-sm" onclick="examSelectAll()">Marcar todos</button>
-        <button class="btn-sm" onclick="examClear()">Limpiar</button>
-        <button class="btn-sm green" onclick="examStart()">▶ Examinar</button>
+        <button class="btn-sm" onclick="examSelectAll()">Mark all</button>
+        <button class="btn-sm" onclick="examClear()">Clear</button>
+        <button class="btn-sm green" onclick="examStart()">▶ Start exam</button>
       </div>
     </div>
     <div class="exam-grid" id="exam-grid"></div>
   </div>
 
   <div class="right-panel" id="tutorial-panel">
-    <div class="panel-title">Tutorial — método principiante (por capas)</div>
+    <div class="panel-title">Tutorial — beginner method (layer by layer)</div>
     <div class="tut-steplist" id="tut-steplist"></div>
     <div class="tut-body">
       <div class="tut-step-title" id="tut-title">—</div>
@@ -395,35 +395,35 @@
   </div>
 
   <div class="right-panel" id="social-panel">
-    <div class="panel-title">Amigos y clasificación</div>
-    <div id="social-locked" class="soc-locked">Inicia sesión con Google para usar amigos y podios.</div>
+    <div class="panel-title">Friends and leaderboard</div>
+    <div id="social-locked" class="soc-locked">Sign in with Google to use friends and podiums.</div>
     <div id="social-content" style="display:none">
       <div class="soc-profile">
         <img id="soc-edit-av" alt="">
         <div class="soc-profile-fields">
-          <input id="soc-name-input" type="text" placeholder="Nombre de usuario" maxlength="24" autocomplete="off">
+          <input id="soc-name-input" type="text" placeholder="Username" maxlength="24" autocomplete="off">
           <div class="soc-profile-btns">
-            <button class="btn-sm" onclick="socialPickImg()">🖼 Imagen</button>
-            <button class="btn-sm green" onclick="socialSaveProfile()">Guardar perfil</button>
+            <button class="btn-sm" onclick="socialPickImg()">🖼 Image</button>
+            <button class="btn-sm green" onclick="socialSaveProfile()">Save profile</button>
           </div>
         </div>
         <input type="file" id="soc-img-file" accept="image/*" style="display:none">
       </div>
       <div class="soc-code">
-        <span class="soc-code-lbl">Tu código</span>
+        <span class="soc-code-lbl">Your code</span>
         <span class="soc-code-val" id="soc-code">—</span>
-        <button class="btn-sm" onclick="socialCopy()">⧉ Copiar</button>
+        <button class="btn-sm" onclick="socialCopy()">⧉ Copy</button>
       </div>
       <div class="soc-add">
-        <input id="soc-add-input" type="text" placeholder="Código de amigo (RBX-…)" autocomplete="off">
-        <button class="btn-sm green" onclick="socialAdd()">Enviar solicitud</button>
-        <button class="btn-sm" onclick="socialRefresh()" title="Actualizar">↻</button>
+        <input id="soc-add-input" type="text" placeholder="Friend code (RBX-…)" autocomplete="off">
+        <button class="btn-sm green" onclick="socialAdd()">Send request</button>
+        <button class="btn-sm" onclick="socialRefresh()" title="Refresh">↻</button>
       </div>
       <div id="soc-requests"></div>
       <div class="soc-pod-tabs">
-        <button class="tt-btn active" data-p="single" onclick="socialPodium('single')">🏅 Mejor tiempo</button>
-        <button class="tt-btn" data-p="ao5" onclick="socialPodium('ao5')">⭐ Mejor media</button>
-        <button class="tt-btn" data-p="streak" onclick="socialPodium('streak')">🔥 Racha</button>
+        <button class="tt-btn active" data-p="single" onclick="socialPodium('single')">🏅 Best time</button>
+        <button class="tt-btn" data-p="ao5" onclick="socialPodium('ao5')">⭐ Best average</button>
+        <button class="tt-btn" data-p="streak" onclick="socialPodium('streak')">🔥 Streak</button>
       </div>
       <div class="soc-board" id="soc-board"></div>
     </div>
@@ -432,35 +432,35 @@
 <div id="toast"></div>
 <div id="flash"></div>
 <div id="timer-times">
-  <div class="tt-title">Tiempos <span id="tt-count">0/5</span></div>
-  <div id="tt-list"><span class="tt-empty">aún ninguno</span></div>
+  <div class="tt-title">Times <span id="tt-count">0/5</span></div>
+  <div id="tt-list"><span class="tt-empty">none yet</span></div>
   <div id="tt-avg"></div>
 </div>
 <div id="timer-stats">
-  <div class="ts-row"><span class="ts-lbl">🔥 Racha</span><span class="ts-val" id="ts-streak">0</span></div>
-  <div class="ts-row"><span class="ts-lbl">🏅 Mejor tiempo</span><span class="ts-val" id="ts-best">—</span></div>
-  <div class="ts-row"><span class="ts-lbl">⭐ Mejor media</span><span class="ts-val" id="ts-bestavg">—</span></div>
-  <div class="ts-row"><span class="ts-lbl">📊 Última media</span><span class="ts-val" id="ts-lastavg">—</span></div>
-  <div class="ts-row"><span class="ts-lbl">🏆 Racha máxima</span><span class="ts-val" id="ts-longest">0</span></div>
-  <div class="ts-row"><span class="ts-lbl">🧮 Resoluciones</span><span class="ts-val" id="ts-total">0</span></div>
-  <div class="ts-row ts-freeze"><span class="ts-lbl">🛟 Salvarachas</span><span class="ts-val" id="ts-freeze">0</span></div>
+  <div class="ts-row"><span class="ts-lbl">🔥 Streak</span><span class="ts-val" id="ts-streak">0</span></div>
+  <div class="ts-row"><span class="ts-lbl">🏅 Best time</span><span class="ts-val" id="ts-best">—</span></div>
+  <div class="ts-row"><span class="ts-lbl">⭐ Best average</span><span class="ts-val" id="ts-bestavg">—</span></div>
+  <div class="ts-row"><span class="ts-lbl">📊 Last average</span><span class="ts-val" id="ts-lastavg">—</span></div>
+  <div class="ts-row"><span class="ts-lbl">🏆 Longest streak</span><span class="ts-val" id="ts-longest">0</span></div>
+  <div class="ts-row"><span class="ts-lbl">🧮 Solves</span><span class="ts-val" id="ts-total">0</span></div>
+  <div class="ts-row ts-freeze"><span class="ts-lbl">🛟 Streak savers</span><span class="ts-val" id="ts-freeze">0</span></div>
 </div>
 <div id="celebrate"><div class="cel-inner"><div class="cel-icon" id="cel-icon">🔥</div><div class="cel-title" id="cel-title"></div><div class="cel-sub" id="cel-sub"></div></div></div>
-<div id="freeze-modal"><div class="cel-inner"><div class="cel-icon">🛟</div><div class="cel-title">¿Usar un salvarachas?</div><div class="cel-sub" id="fz-sub"></div><div class="fz-actions"><button class="btn-sm green" id="fz-yes">Usar (1 🛟)</button><button class="btn-sm red" id="fz-no">Dejar caer</button></div></div></div>
-<div id="update-modal"><div class="cel-inner"><div class="cel-icon">⬆️</div><div class="cel-title">Nueva versión disponible</div><div class="cel-sub" id="upd-sub"></div><div class="cel-sub" id="upd-status" style="font-size:12px;min-height:16px"></div><div class="fz-actions"><button class="btn-sm green" id="upd-yes">Actualizar</button><button class="btn-sm" id="upd-no">Ahora no</button></div></div></div>
-<div id="text-modal"><div class="cel-inner"><div class="cel-title" id="tx-title">Nombre</div><input id="tx-input" class="adm-in" style="margin-top:10px" autocomplete="off"><div class="fz-actions"><button class="btn-sm green" id="tx-ok">OK</button><button class="btn-sm" id="tx-cancel">Cancelar</button></div></div></div>
+<div id="freeze-modal"><div class="cel-inner"><div class="cel-icon">🛟</div><div class="cel-title">Use a streak saver?</div><div class="cel-sub" id="fz-sub"></div><div class="fz-actions"><button class="btn-sm green" id="fz-yes">Use (1 🛟)</button><button class="btn-sm red" id="fz-no">Let it drop</button></div></div></div>
+<div id="update-modal"><div class="cel-inner"><div class="cel-icon">⬆️</div><div class="cel-title">New version available</div><div class="cel-sub" id="upd-sub"></div><div class="cel-sub" id="upd-status" style="font-size:12px;min-height:16px"></div><div class="fz-actions"><button class="btn-sm green" id="upd-yes">Update</button><button class="btn-sm" id="upd-no">Not now</button></div></div></div>
+<div id="text-modal"><div class="cel-inner"><div class="cel-title" id="tx-title">Name</div><input id="tx-input" class="adm-in" style="margin-top:10px" autocomplete="off"><div class="fz-actions"><button class="btn-sm green" id="tx-ok">OK</button><button class="btn-sm" id="tx-cancel">Cancel</button></div></div></div>
 <div id="chat-panel"><div class="cp">
-  <div class="chat-head"><button class="btn-sm" onclick="chatClose()">←</button><span class="soc-dot" id="chat-dot"></span><span id="chat-title">Chat</span><span style="flex:1"></span><button class="btn-sm" id="chat-call-btn" onclick="voiceFromChat()" title="Llamar (voz)">📞</button><button class="btn-sm" onclick="partyFromChat()" title="Escuchar música juntos">🎵</button></div>
+  <div class="chat-head"><button class="btn-sm" onclick="chatClose()">←</button><span class="soc-dot" id="chat-dot"></span><span id="chat-title">Chat</span><span style="flex:1"></span><button class="btn-sm" id="chat-call-btn" onclick="voiceFromChat()" title="Call (voice)">📞</button><button class="btn-sm" onclick="partyFromChat()" title="Listen to music together">🎵</button></div>
   <div id="chat-msgs"></div>
-  <div class="chat-input-row"><button class="btn-sm" onclick="chatPickImg()" title="Enviar imagen">🖼</button><input id="chat-input" type="text" placeholder="Escribe un mensaje…" autocomplete="off" maxlength="2000"><button class="btn-sm green" onclick="chatSend()">➤</button></div>
+  <div class="chat-input-row"><button class="btn-sm" onclick="chatPickImg()" title="Send image">🖼</button><input id="chat-input" type="text" placeholder="Type a message…" autocomplete="off" maxlength="2000"><button class="btn-sm green" onclick="chatSend()">➤</button></div>
   <input type="file" id="chat-img-file" accept="image/*" style="display:none">
 </div></div>
 <div id="party-panel"><div class="cp">
-  <div class="chat-head"><button class="btn-sm" onclick="partyClose()">←</button><span>🎵 Escuchar juntos</span></div>
-  <div class="music-search" style="margin:10px 11px 6px"><input id="party-q" type="text" placeholder="Añadir canción a la lista compartida…" autocomplete="off"><button class="btn-sm green" onclick="partyDoSearch()">🔍</button></div>
+  <div class="chat-head"><button class="btn-sm" onclick="partyClose()">←</button><span>🎵 Listen together</span></div>
+  <div class="music-search" style="margin:10px 11px 6px"><input id="party-q" type="text" placeholder="Add a song to the shared queue…" autocomplete="off"><button class="btn-sm green" onclick="partyDoSearch()">🔍</button></div>
   <div id="party-results" style="max-height:150px;overflow:auto;margin:0 11px;display:flex;flex-direction:column;gap:4px"></div>
   <div id="party-queue" style="flex:1;overflow:auto;margin:8px 11px;display:flex;flex-direction:column;gap:4px"></div>
-  <div class="chat-input-row"><button class="btn-sm" id="party-pp" onclick="partyTogglePlay()" title="Play/Pausa">⏯</button><button class="btn-sm" onclick="partySkip()" title="Siguiente">⏭</button><input type="range" id="party-vol" min="0" max="100" value="80" title="Volumen" style="width:84px;accent-color:var(--accent)"><span id="party-now" style="flex:1;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center"></span></div>
+  <div class="chat-input-row"><button class="btn-sm" id="party-pp" onclick="partyTogglePlay()" title="Play/Pause">⏯</button><button class="btn-sm" onclick="partySkip()" title="Next">⏭</button><input type="range" id="party-vol" min="0" max="100" value="80" title="Volume" style="width:84px;accent-color:var(--accent)"><span id="party-now" style="flex:1;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center"></span></div>
 </div></div>
 <audio id="voice-audio" autoplay></audio>
 <div id="party-invite" class="inv-banner"></div>
@@ -561,9 +561,9 @@
 
 <script>
 // ══════════════════════════════════════════════════════════════
-//  ENGINE — modelo geométrico de stickers (verificado: las 57 OLL
-//  conservan el F2L, R^4=I, sexy^6=I). 54 stickers {x,y,z,nx,ny,nz,c}.
-//  Coord lógico: x derecha, y arriba, z hacia el espectador (mano derecha).
+//  ENGINE — geometric sticker model (verified: all 57 OLLs
+//  preserve F2L, R^4=I, sexy^6=I). 54 stickers {x,y,z,nx,ny,nz,c}.
+//  Logical coords: x right, y up, z toward the viewer (right-handed).
 // ══════════════════════════════════════════════════════════════
 const COLOR={W:'var(--W)',Y:'var(--Y)',G:'var(--G)',B:'var(--B)',R:'var(--R)',O:'var(--O)'};
 function colorOf(nx,ny,nz){return ny===1?'W':ny===-1?'Y':nz===1?'G':nz===-1?'B':nx===1?'R':'O';}
@@ -578,7 +578,7 @@ function solved(){
   return st;
 }
 function clone(s){return s.map(k=>({...k}));}
-// rotación 90° sobre un eje; s=+1 ↺ vista desde el eje + (mano derecha)
+// rotation of 90° about an axis; s=+1 ↺ seen from the + axis (right-handed)
 function rotv(ax,s,X,Y,Z){
   if(ax==='x')return s>0?[X,-Z,Y]:[X,Z,-Y];
   if(ax==='y')return s>0?[Z,Y,-X]:[-Z,Y,X];
@@ -617,7 +617,7 @@ function applyTok(s,tok){
 }
 function applyAlg(s,alg){parseSeq(alg).forEach(t=>s=applyTok(s,t));return s;}
 
-// parser de notación
+// notation parser
 function parseSeq(raw){
   let s=String(raw).replace(/[′’ʼ`’ʼ]/g,"'");
   const toks=[];let i=0;
@@ -630,7 +630,7 @@ function parseSeq(raw){
   }
   return toks;
 }
-// inverso de un token
+// inverse of a token
 function invMove(t){
   let base=t.replace(/[2']/g,'');
   if(t.includes('2'))return base+'2';
@@ -640,8 +640,8 @@ function invMove(t){
 function invSeq(toks){return toks.slice().reverse().map(invMove);}
 
 // ══════════════════════════════════════════════════════════════
-//  RENDER — 27 cubies 3D. Slots fijos por posición; sólo cambian
-//  colores. Animación = girar las cubies de la capa (pivot central).
+//  RENDER — 27 3D cubies. Fixed slots per position; only the
+//  colors change. Animation = rotating the layer's cubies (center pivot).
 // ══════════════════════════════════════════════════════════════
 const cubeEl=document.getElementById('cube');
 let slots={}; // "x,y,z" -> {el, faces:{dir:el}}
@@ -675,7 +675,7 @@ function buildCube(){
   renderState();
 }
 function renderState(){
-  // limpia todas las caras a oscuro, luego pinta segun stickers
+  // clear all faces to dark, then paint according to the stickers
   for(const k in slots)for(const d in slots[k].faces)slots[k].faces[d].style.setProperty('--c','#0c0c10');
   state.forEach(st=>{
     const slot=slots[[st.x,st.y,st.z].join(',')];if(!slot)return;
@@ -685,15 +685,15 @@ function renderState(){
 }
 function setView(){cubeEl.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`;}
 
-// ── animación de giro de capa (cola encadenada) ──
-const ANIMDIR={x:-1,y:1,z:-1}; // signo CSS por eje (ajustable)
+// ── layer-turn animation (chained queue) ──
+const ANIMDIR={x:-1,y:1,z:-1}; // CSS sign per axis (adjustable)
 let animBusy=false, animQueue=[];
 function pump(){ if(animBusy||!animQueue.length)return; animBusy=true; const job=animQueue.shift(); job(()=>{animBusy=false;pump();}); }
 function enqueue(job){ animQueue.push(job); pump(); }
 function clearQueue(){ animQueue=[]; }
 const busy=()=>animBusy||animQueue.length>0;
 
-// anima tok aplicándolo al estado; llama next() al asentar
+// animate tok while applying it to the state; call next() when it settles
 function animateMove(tok,next){
   const b=specOf(tok);
   if(!b||reduceMotion){ state=applyTok(state,tok); renderState(); next&&next(); return; }
@@ -718,7 +718,7 @@ function animateMove(tok,next){
   pivot.addEventListener('transitionend',finish,{once:true});
   setTimeout(finish,dur+140);
 }
-// anima una secuencia entera de tokens y luego doneCb
+// animate a whole token sequence, then doneCb
 function animateAlg(toks,doneCb){
   toks.forEach(t=>enqueue(next=>animateMove(t,next)));
   enqueue(next=>{ if(doneCb)doneCb(); next(); });
@@ -730,7 +730,7 @@ function animateAlg(toks,doneCb){
 let state=solved();
 let sequence=[],seqIndex=0,history=[clone(state)],autoTimer=null,autoSpeed=450;
 let reduceMotion=false;
-let animFast=false;   // completar/resolver: anima rapidísimo en vez de saltar de golpe
+let animFast=false;   // complete/solve: animate very fast instead of jumping straight to the end
 
 function stepMove(tok,badgeText){
   enqueue(next=>{
@@ -746,17 +746,17 @@ function parseAndReset(){
   sequence=parseSeq(document.getElementById('move-input').value);seqIndex=0;
   history=[clone(state)];
   stopAuto();updateProgress();renderPreview();
-  showBadge('—',sequence.length?sequence.length+' movimientos cargados':'Sin movimientos');
+  showBadge('—',sequence.length?sequence.length+' moves loaded':'No moves');
 }
 function nextMove(){
   if(busy())return;
   if(!sequence.length){
-    if(!document.getElementById('move-input').value.trim()){toast('Escribe una secuencia');return;}
+    if(!document.getElementById('move-input').value.trim()){toast('Type a sequence');return;}
     parseAndReset();return;
   }
   if(seqIndex>=sequence.length){
     if(casePhase==='setup'){enterSolvePhase();return;}
-    toast('Secuencia completada ✓');stopAuto();return;
+    toast('Sequence complete ✓');stopAuto();return;
   }
   const mv=sequence[seqIndex];const m=META[mv]||{};
   seqIndex++;
@@ -765,23 +765,23 @@ function nextMove(){
 }
 function prevMove(){
   if(busy())return;
-  if(history.length<=1){toast('Nada que deshacer');return;}
+  if(history.length<=1){toast('Nothing to undo');return;}
   history.pop();state=clone(history[history.length-1]);
   if(seqIndex>0)seqIndex--;
-  renderState();updateProgress();renderPreview();showBadge('↩','Movimiento deshecho');
+  renderState();updateProgress();renderPreview();showBadge('↩','Move undone');
 }
 function completeAll(){
-  if(!sequence.length){const raw=document.getElementById('move-input').value;if(!raw.trim()){toast('Escribe una secuencia');return;}parseAndReset();if(!sequence.length)return;}
-  if(seqIndex>=sequence.length){toast('Ya completada');return;}
+  if(!sequence.length){const raw=document.getElementById('move-input').value;if(!raw.trim()){toast('Type a sequence');return;}parseAndReset();if(!sequence.length)return;}
+  if(seqIndex>=sequence.length){toast('Already complete');return;}
   stopAuto();clearQueue();
-  // resuelve de golpe pero con animaciones ultra-rápidas encadenadas (queda pro)
+  // solve at once but with chained ultra-fast animations (looks polished)
   animFast=true;
   const step=()=>{
     if(seqIndex>=sequence.length){
       animFast=false; updateProgress(); renderPreview();
       if(casePhase==='setup'){ enterSolvePhase(); }
-      else if(mode==='timer'){ /* updateProgress ya marcó "Mezcla lista" */ }
-      else { showBadge('✓','Completado'); toast('Secuencia completada ⚡'); }
+      else if(mode==='timer'){ /* updateProgress already flagged "Scramble ready" */ }
+      else { showBadge('✓','Done'); toast('Sequence complete ⚡'); }
       return;
     }
     const mv=sequence[seqIndex]; const m=META[mv]||{};
@@ -794,43 +794,43 @@ function completeAll(){
 }
 function autoTick(){if(seqIndex>=sequence.length){stopAuto();return;}if(!busy())nextMove();}
 function autoPlay(){
-  if(autoTimer){stopAuto();toast('Pausado');return;}
+  if(autoTimer){stopAuto();toast('Paused');return;}
   if(!sequence.length){const raw=document.getElementById('move-input').value;if(raw.trim())parseAndReset();}
-  if(seqIndex>=sequence.length){toast('Nada que reproducir');return;}
-  document.getElementById('btn-auto').textContent='⏸ Pausar';
+  if(seqIndex>=sequence.length){toast('Nothing to play');return;}
+  document.getElementById('btn-auto').textContent='⏸ Pause';
   autoTimer=setInterval(autoTick,autoSpeed);toast('Auto ▶');
 }
 function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
   const b=document.getElementById('btn-auto');if(b)b.textContent='▶ Auto';
   const e=document.getElementById('btn-auto-ex');if(e)e.textContent='▶ Auto';}
-function resetCube(){stopAuto();applyOrientation();showBadge('—','Cubo resuelto');toast('Reset');}
+function resetCube(){stopAuto();applyOrientation();showBadge('—','Cube solved');toast('Reset');}
 function scramble(){
   stopAuto();
   const faces=['R','L','U','D','F','B'];const sfx=['',"'",'2'];let seq=[],last='';
   for(let i=0;i<22;i++){let f;do{f=faces[Math.floor(Math.random()*6)];}while(f===last);last=f;seq.push(f+sfx[Math.floor(Math.random()*3)]);}
   document.getElementById('move-input').value=seq.join(' ');
   parseAndReset();completeAll();
-  showBadge('🎲','Cubo mezclado');toast('Mezcla aplicada');
+  showBadge('🎲','Cube scrambled');toast('Scramble applied');
 }
 
 // ══════════════════════════════════════════════════════════════
 //  ORIENTACIÓN  (color frontal + superior)
 // ══════════════════════════════════════════════════════════════
 const FRONT_OPTS=[
-  {label:'Verde',color:'var(--G)',moves:''},
-  {label:'Azul',color:'var(--B)',moves:'y2'},
-  {label:'Rojo',color:'var(--R)',moves:"y'"},
-  {label:'Naranja',color:'var(--O)',moves:'y'},
-  {label:'Blanco',color:'var(--W)',moves:"x'"},
-  {label:'Amarillo',color:'var(--Y)',moves:'x'},
+  {label:'Green',color:'var(--G)',moves:''},
+  {label:'Blue',color:'var(--B)',moves:'y2'},
+  {label:'Red',color:'var(--R)',moves:"y'"},
+  {label:'Orange',color:'var(--O)',moves:'y'},
+  {label:'White',color:'var(--W)',moves:"x'"},
+  {label:'Yellow',color:'var(--Y)',moves:'x'},
 ];
 const TOP_FOR_FRONT={
- 0:[['Blanco','var(--W)',''],['Rojo','var(--R)',"z'"],['Amarillo','var(--Y)','z2'],['Naranja','var(--O)','z']],
- 1:[['Blanco','var(--W)',''],['Naranja','var(--O)',"z'"],['Amarillo','var(--Y)','z2'],['Rojo','var(--R)','z']],
- 2:[['Blanco','var(--W)',''],['Verde','var(--G)',"z'"],['Amarillo','var(--Y)','z2'],['Azul','var(--B)','z']],
- 3:[['Blanco','var(--W)',''],['Azul','var(--B)',"z'"],['Amarillo','var(--Y)','z2'],['Verde','var(--G)','z']],
- 4:[['Verde','var(--G)',''],['Naranja','var(--O)',"z'"],['Azul','var(--B)','z2'],['Rojo','var(--R)','z']],
- 5:[['Verde','var(--G)',''],['Rojo','var(--R)',"z'"],['Azul','var(--B)','z2'],['Naranja','var(--O)','z']],
+ 0:[['White','var(--W)',''],['Red','var(--R)',"z'"],['Yellow','var(--Y)','z2'],['Orange','var(--O)','z']],
+ 1:[['White','var(--W)',''],['Orange','var(--O)',"z'"],['Yellow','var(--Y)','z2'],['Red','var(--R)','z']],
+ 2:[['White','var(--W)',''],['Green','var(--G)',"z'"],['Yellow','var(--Y)','z2'],['Blue','var(--B)','z']],
+ 3:[['White','var(--W)',''],['Blue','var(--B)',"z'"],['Yellow','var(--Y)','z2'],['Green','var(--G)','z']],
+ 4:[['Green','var(--G)',''],['Orange','var(--O)',"z'"],['Blue','var(--B)','z2'],['Red','var(--R)','z']],
+ 5:[['Green','var(--G)',''],['Red','var(--R)',"z'"],['Blue','var(--B)','z2'],['Orange','var(--O)','z']],
 };
 let frontIdx=0,topIdx=0;
 function applyOrientation(){
@@ -845,7 +845,7 @@ function buildOrientBtns(){
   const fb=document.getElementById('front-btns');fb.innerHTML='';
   FRONT_OPTS.forEach((o,i)=>{const b=document.createElement('button');b.className='orient-btn'+(i===0?' active':'');
     b.innerHTML=`<span class="orient-dot" style="background:${o.color}"></span>${o.label}`;
-    b.onclick=()=>{frontIdx=i;topIdx=0;document.querySelectorAll('#front-btns .orient-btn').forEach((x,j)=>x.classList.toggle('active',j===i));rebuildTop();applyOrientation();toast('Frontal: '+o.label);};
+    b.onclick=()=>{frontIdx=i;topIdx=0;document.querySelectorAll('#front-btns .orient-btn').forEach((x,j)=>x.classList.toggle('active',j===i));rebuildTop();applyOrientation();toast('Front: '+o.label);};
     fb.appendChild(b);});
   rebuildTop();
 }
@@ -853,7 +853,7 @@ function rebuildTop(){
   const tb=document.getElementById('top-btns');tb.innerHTML='';
   TOP_FOR_FRONT[frontIdx].forEach((o,i)=>{const b=document.createElement('button');b.className='orient-btn'+(i===0?' active':'');
     b.innerHTML=`<span class="orient-dot" style="background:${o[1]}"></span>${o[0]}`;
-    b.onclick=()=>{topIdx=i;document.querySelectorAll('#top-btns .orient-btn').forEach((x,j)=>x.classList.toggle('active',j===i));applyOrientation();toast('Superior: '+o[0]);};
+    b.onclick=()=>{topIdx=i;document.querySelectorAll('#top-btns .orient-btn').forEach((x,j)=>x.classList.toggle('active',j===i));applyOrientation();toast('Top: '+o[0]);};
     tb.appendChild(b);});
 }
 
@@ -866,12 +866,12 @@ function updateProgress(){const t=sequence.length,d=Math.min(seqIndex,t);
   if(mode==='timer'){
     const lbl=document.getElementById('tm-scr-prog'); if(lbl)lbl.textContent=d+' / '+t;
     const wasDone=TM.scrambled; TM.scrambled = t>0 && d>=t;
-    if(TM.scrambled && !wasDone && !TM.running){ stopAuto(); showBadge('⏱','Mezcla lista · mantén A + L'); }
+    if(TM.scrambled && !wasDone && !TM.running){ stopAuto(); showBadge('⏱','Scramble ready · hold A + L'); }
   }
   if(mode==='exam'){ const l=document.getElementById('ex-step-prog'); if(l)l.textContent=d+' / '+t; }}
 function renderPreview(){
   const el=document.getElementById('seq-preview');
-  if(!sequence.length){el.innerHTML='<span style="font-size:10px;color:var(--muted)">los movimientos aparecerán aquí</span>';return;}
+  if(!sequence.length){el.innerHTML='<span style="font-size:10px;color:var(--muted)">moves will appear here</span>';return;}
   el.innerHTML=sequence.map((mv,i)=>{const m=META[mv]||{},t=m.t||'std';let cls='mv-chip';
     if(i<seqIndex)cls+=' done';else if(i===seqIndex)cls+=' current';
     if(t==='rot')cls+=' rot';else if(t==='wide')cls+=' wide';return`<span class="${cls}">${mv}</span>`;}).join('');
@@ -881,28 +881,28 @@ function showBadge(mv,desc,color){const b=document.getElementById('move-badge'),
   b.style.transform='scale(1.18)';setTimeout(()=>b.style.transform='scale(1)',150);}
 let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2000);}
 
-// paneles de movimientos
+// move panels
 const STD=[
- {mv:'R',c:'var(--R)',name:'Right',sub:'derecha ↻'},{mv:"R'",c:'var(--R)',name:'Right',sub:'derecha ↺'},{mv:'R2',c:'var(--R)',name:'Right',sub:'×2'},
- {mv:'L',c:'var(--O)',name:'Left',sub:'izquierda ↻'},{mv:"L'",c:'var(--O)',name:'Left',sub:'izquierda ↺'},{mv:'L2',c:'var(--O)',name:'Left',sub:'×2'},
- {mv:'U',c:'var(--W)',name:'Up',sub:'arriba ↻'},{mv:"U'",c:'var(--W)',name:'Up',sub:'arriba ↺'},{mv:'U2',c:'var(--W)',name:'Up',sub:'×2'},
- {mv:'D',c:'var(--Y)',name:'Down',sub:'abajo ↻'},{mv:"D'",c:'var(--Y)',name:'Down',sub:'abajo ↺'},{mv:'D2',c:'var(--Y)',name:'Down',sub:'×2'},
- {mv:'F',c:'var(--G)',name:'Front',sub:'frontal ↻'},{mv:"F'",c:'var(--G)',name:'Front',sub:'frontal ↺'},{mv:'F2',c:'var(--G)',name:'Front',sub:'×2'},
- {mv:'B',c:'var(--B)',name:'Back',sub:'trasera ↻'},{mv:"B'",c:'var(--B)',name:'Back',sub:'trasera ↺'},{mv:'B2',c:'var(--B)',name:'Back',sub:'×2'},
- {mv:'M',c:'#aaa',name:'Middle',sub:'central ↺'},{mv:"M'",c:'#aaa',name:'Middle',sub:'central ↻'},{mv:'M2',c:'#aaa',name:'Middle',sub:'×2'},
+ {mv:'R',c:'var(--R)',name:'Right',sub:'right ↻'},{mv:"R'",c:'var(--R)',name:'Right',sub:'right ↺'},{mv:'R2',c:'var(--R)',name:'Right',sub:'×2'},
+ {mv:'L',c:'var(--O)',name:'Left',sub:'left ↻'},{mv:"L'",c:'var(--O)',name:'Left',sub:'left ↺'},{mv:'L2',c:'var(--O)',name:'Left',sub:'×2'},
+ {mv:'U',c:'var(--W)',name:'Up',sub:'up ↻'},{mv:"U'",c:'var(--W)',name:'Up',sub:'up ↺'},{mv:'U2',c:'var(--W)',name:'Up',sub:'×2'},
+ {mv:'D',c:'var(--Y)',name:'Down',sub:'down ↻'},{mv:"D'",c:'var(--Y)',name:'Down',sub:'down ↺'},{mv:'D2',c:'var(--Y)',name:'Down',sub:'×2'},
+ {mv:'F',c:'var(--G)',name:'Front',sub:'front ↻'},{mv:"F'",c:'var(--G)',name:'Front',sub:'front ↺'},{mv:'F2',c:'var(--G)',name:'Front',sub:'×2'},
+ {mv:'B',c:'var(--B)',name:'Back',sub:'back ↻'},{mv:"B'",c:'var(--B)',name:'Back',sub:'back ↺'},{mv:'B2',c:'var(--B)',name:'Back',sub:'×2'},
+ {mv:'M',c:'#aaa',name:'Middle',sub:'middle ↺'},{mv:"M'",c:'#aaa',name:'Middle',sub:'middle ↻'},{mv:'M2',c:'#aaa',name:'Middle',sub:'×2'},
 ];
 const WIDE=[
- {mv:'r',c:'#ffa040',name:'Wide R',sub:'R+capa',t:'wide'},{mv:"r'",c:'#ffa040',name:'Wide R',sub:'↺',t:'wide'},{mv:'r2',c:'#ffa040',name:'Wide R',sub:'×2',t:'wide'},
- {mv:'l',c:'#ff6060',name:'Wide L',sub:'L+capa',t:'wide'},{mv:"l'",c:'#ff6060',name:'Wide L',sub:'↺',t:'wide'},{mv:'l2',c:'#ff6060',name:'Wide L',sub:'×2',t:'wide'},
- {mv:'u',c:'#ddd',name:'Wide U',sub:'U+capa',t:'wide'},{mv:"u'",c:'#ddd',name:'Wide U',sub:'↺',t:'wide'},
- {mv:'d',c:'#bbb',name:'Wide D',sub:'D+capa',t:'wide'},{mv:"d'",c:'#bbb',name:'Wide D',sub:'↺',t:'wide'},
- {mv:'f',c:'#6de',name:'Wide F',sub:'F+capa',t:'wide'},{mv:"f'",c:'#6de',name:'Wide F',sub:'↺',t:'wide'},
- {mv:'S',c:'#8ad',name:'Slice S',sub:'como F',t:'wide'},{mv:'E',c:'#8ad',name:'Slice E',sub:'como D',t:'wide'},
+ {mv:'r',c:'#ffa040',name:'Wide R',sub:'R+layer',t:'wide'},{mv:"r'",c:'#ffa040',name:'Wide R',sub:'↺',t:'wide'},{mv:'r2',c:'#ffa040',name:'Wide R',sub:'×2',t:'wide'},
+ {mv:'l',c:'#ff6060',name:'Wide L',sub:'L+layer',t:'wide'},{mv:"l'",c:'#ff6060',name:'Wide L',sub:'↺',t:'wide'},{mv:'l2',c:'#ff6060',name:'Wide L',sub:'×2',t:'wide'},
+ {mv:'u',c:'#ddd',name:'Wide U',sub:'U+layer',t:'wide'},{mv:"u'",c:'#ddd',name:'Wide U',sub:'↺',t:'wide'},
+ {mv:'d',c:'#bbb',name:'Wide D',sub:'D+layer',t:'wide'},{mv:"d'",c:'#bbb',name:'Wide D',sub:'↺',t:'wide'},
+ {mv:'f',c:'#6de',name:'Wide F',sub:'F+layer',t:'wide'},{mv:"f'",c:'#6de',name:'Wide F',sub:'↺',t:'wide'},
+ {mv:'S',c:'#8ad',name:'Slice S',sub:'like F',t:'wide'},{mv:'E',c:'#8ad',name:'Slice E',sub:'like D',t:'wide'},
 ];
 const ROT=[
- {mv:'x',c:'#22c55e',name:'x',sub:'cubo como R',t:'rot'},{mv:"x'",c:'#22c55e',name:"x'",sub:'↺',t:'rot'},{mv:'x2',c:'#22c55e',name:'x2',sub:'180°',t:'rot'},
- {mv:'y',c:'#38bdf8',name:'y',sub:'cubo como U',t:'rot'},{mv:"y'",c:'#38bdf8',name:"y'",sub:'↺',t:'rot'},{mv:'y2',c:'#38bdf8',name:'y2',sub:'180°',t:'rot'},
- {mv:'z',c:'#f59e0b',name:'z',sub:'cubo como F',t:'rot'},{mv:"z'",c:'#f59e0b',name:"z'",sub:'↺',t:'rot'},{mv:'z2',c:'#f59e0b',name:'z2',sub:'180°',t:'rot'},
+ {mv:'x',c:'#22c55e',name:'x',sub:'cube like R',t:'rot'},{mv:"x'",c:'#22c55e',name:"x'",sub:'↺',t:'rot'},{mv:'x2',c:'#22c55e',name:'x2',sub:'180°',t:'rot'},
+ {mv:'y',c:'#38bdf8',name:'y',sub:'cube like U',t:'rot'},{mv:"y'",c:'#38bdf8',name:"y'",sub:'↺',t:'rot'},{mv:'y2',c:'#38bdf8',name:'y2',sub:'180°',t:'rot'},
+ {mv:'z',c:'#f59e0b',name:'z',sub:'cube like F',t:'rot'},{mv:"z'",c:'#f59e0b',name:"z'",sub:'↺',t:'rot'},{mv:'z2',c:'#f59e0b',name:'z2',sub:'180°',t:'rot'},
 ];
 const META={};[...STD,...WIDE,...ROT].forEach(m=>META[m.mv]=m);
 function buildGrid(moves,id){
@@ -911,7 +911,7 @@ function buildGrid(moves,id){
     card.innerHTML=`<div class="ncode" style="color:${info.c}">${info.mv}</div><div><div class="nname">${info.name}</div><div class="nsub">${info.sub}</div></div>`;
     card.onclick=(e)=>{
       if(e.shiftKey){stepMove(info.mv,info.name+' — '+info.sub);}
-      else{appendMove(info.mv);showBadge(info.mv,'Añadido · Shift+clic = aplicar',info.c);}
+      else{appendMove(info.mv);showBadge(info.mv,'Added · Shift+click = apply',info.c);}
     };
     g.appendChild(card);});
 }
@@ -924,13 +924,13 @@ function appendMove(mv){
 function switchTab(n){document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',['std','wide','rot'][i]===n));
   document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab-'+n));}
 
-const FDATA=[['U','var(--W)','Up — superior (blanco)'],['D','var(--Y)','Down — inferior (amarillo)'],['F','var(--G)','Front — frontal (verde)'],['B','var(--B)','Back — trasera (azul)'],['R','var(--R)','Right — derecha (rojo)'],['L','var(--O)','Left — izquierda (naranja)']];
+const FDATA=[['U','var(--W)','Up — top (white)'],['D','var(--Y)','Down — bottom (yellow)'],['F','var(--G)','Front — front (green)'],['B','var(--B)','Back — back (blue)'],['R','var(--R)','Right — right (red)'],['L','var(--O)','Left — left (orange)']];
 function buildLegend(){const el=document.getElementById('face-legend');el.innerHTML='';
   FDATA.forEach(f=>{const r=document.createElement('div');r.className='leg-row';
     r.innerHTML=`<div class="leg-dot" style="background:${f[1]}"></div><span class="leg-key" style="color:${f[1]}">${f[0]}</span><span class="leg-lbl">${f[2]}</span>`;el.appendChild(r);});}
 
 // ══════════════════════════════════════════════════════════════
-//  OLL — 57 algoritmos (verificados: conservan el F2L)
+//  OLL — 57 algorithms (verified: they preserve F2L)
 // ══════════════════════════════════════════════════════════════
 const OLL_DATA=[
  {n:1,cat:'Dot',alg:"R U2' R2' F R F' U2 R' F R F'"},
@@ -991,7 +991,7 @@ const OLL_DATA=[
  {n:56,cat:'Line',alg:"r U r' U R U' R' U R U' R' r U' r'"},
  {n:57,cat:'All corners',alg:"R U R' U' M' U R U' r'"},
 ];
-// PLL — 21 (verificados: permutan sólo la última capa, mantienen orientación)
+// PLL — 21 (verified: they permute only the last layer, keep orientation)
 const PLL_DATA=[
  {name:'Aa',cat:'Adjacent corners',alg:"x R' U R' D2 R U' R' D2 R2 x'"},
  {name:'Ab',cat:'Adjacent corners',alg:"x R2 D2 R U R' D2 R U' R x'"},
@@ -1015,11 +1015,11 @@ const PLL_DATA=[
  {name:'Ub',cat:'U perm',alg:"M2 U' M U2 M' U' M2"},
  {name:'Z', cat:'Z perm',alg:"M' U M2 U M2 U M' U2 M2"},
 ];
-// F2L — 41 (verificados: conservan la cruz)
+// F2L — 41 (verified: they preserve the cross)
 const F2L_DATA=["U R U' R'","y' U' R' U R","F' U' F","R U R'","U' R U R' U2 R U' R'","d R' U' R U2' R' U R","U' R U2' R' U2 R U' R'","d R' U2 R U2' R' U R","U' R U' R' d R' U' R","U' R U R' U R U R'","U' R U2' R' d R' U' R","R U' R' U R U' R' U2 R U' R'","d R' U R U' R' U' R","U' R U' R' U R U R'","R' D' R U' R' D R U R U' R'","R U' R' U d R' U' R","R U2 R' U' R U R'","y' R' U2 R U R' U' R","U R U2 R' U R U' R'","y' U' R' U2 R U' R' U R","R U' R' U2 R U R'","y' R' U R U2 R' U' R","U2 R2 U2 R' U' R U' R2","R U R' d R' U R U' R' U R","U' R' F R F' R U R'","y' R U R U R U' R' U' R'","R U' R' U R U' R'","R U R' U' F R' F' R","y' R' U' R U R' U' R","R U R' U' R U R'","R U' R' d R' U R","R U R' U' R U R' U' R U R'","U' R U' R' U2 R U' R'","U R U R' U2 R U R'","U' R U R' U F' U' F","U F' U' F U' R U R'","R' F R F' R U' R' U R U' R' U2 R U' R'","R U' R' U' R U R' U2 R U' R'","R U' R' U R U2' R' U R U' R'","r U' r' U2 r U r' R U R'","R U' R' r U' r' U2 r U r'"].map((alg,i)=>({n:i+1,alg}));
 
 function ollBase(){return applyAlg(solved(),'x2');} // amarillo arriba
-// dibujo de la cara amarilla. mode: 'oll' (amarillo/gris) | 'pll' (amarillo + colores laterales)
+// yellow face drawing. mode: 'oll' (yellow/gray) | 'pll' (yellow + side colors)
 function diagram(cs,mode){
   const at=(x,y,z,nx,ny,nz)=>cs.find(k=>k.x===x&&k.y===y&&k.z===z&&k.nx===nx&&k.ny===ny&&k.nz===nz);
   let html='';
@@ -1065,7 +1065,7 @@ function buildTrainer(){
     F2L_DATA.forEach(o=>{
       if(q&&!('f2l '+o.n).toLowerCase().includes(q))return;
       const cs=applyAlg(ollBase(),invSeq(parseSeq(o.alg)).join(' '));
-      addCard(el,diagram(cs,'real'),'F2L '+o.n,'inserción de par',o.alg,()=>loadCase('f2l',o));
+      addCard(el,diagram(cs,'real'),'F2L '+o.n,'pair insertion',o.alg,()=>loadCase('f2l',o));
     });
   }
 }
@@ -1085,7 +1085,7 @@ function switchTrainer(t){
   buildTrainer();
 }
 // carga un caso en 2 fases steppables: CONFIG (inverso) → RESOLVER (alg).
-// Ambas se pasan a mano con → / ← o en Auto, igual que cualquier secuencia.
+// Both are stepped by hand with → / ← or in Auto, like any other sequence.
 let casePhase=null, caseSolve=null, caseLabel='';
 function loadCase(kind,o){
   stopAuto();clearQueue();
@@ -1096,8 +1096,8 @@ function loadCase(kind,o){
   sequence=invSeq(caseSolve);seqIndex=0;history=[clone(state)];
   document.getElementById('move-input').value=sequence.join(' ');
   updateProgress();renderPreview();
-  showBadge('⟳',caseLabel+' · monta la config con → / Auto');
-  toast(caseLabel+' · configuración (paso a paso)');
+  showBadge('⟳',caseLabel+' · build the setup with → / Auto');
+  toast(caseLabel+' · setup (step by step)');
 }
 function enterSolvePhase(){
   stopAuto();
@@ -1105,8 +1105,8 @@ function enterSolvePhase(){
   sequence=caseSolve.slice();seqIndex=0;history=[clone(state)];
   document.getElementById('move-input').value=sequence.join(' ');
   updateProgress();renderPreview();
-  showBadge(caseLabel,'¡A resolver! → / Auto');
-  toast('Config lista · ahora resuelve');
+  showBadge(caseLabel,'Now solve it! → / Auto');
+  toast('Setup ready · now solve');
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -1126,8 +1126,8 @@ scene.addEventListener('touchend',()=>{if(drag){drag=null;cubeEl.style.transitio
 document.addEventListener('keydown',e=>{
   if(mode==='timer'){timerKeyDown(e);return;}
   const el=document.activeElement, tag=el.tagName, typing=(tag==='INPUT'||tag==='TEXTAREA'||el.isContentEditable);
-  if(e.key==='Enter'&&el.id==='move-input'){e.preventDefault();parseAndReset();toast('Cargados '+sequence.length+' movs');return;}
-  if(typing)return;   // escribiendo en cualquier campo → no tocar el cubo
+  if(e.key==='Enter'&&el.id==='move-input'){e.preventDefault();parseAndReset();toast('Loaded '+sequence.length+' moves');return;}
+  if(typing)return;   // typing in any field → do not touch the cube
   if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextMove();}
   else if(e.key==='ArrowLeft'){e.preventDefault();prevMove();}
 });
@@ -1157,7 +1157,7 @@ function setMode(m){
   else if(m==='exam'){ examToMenu(); }
   else if(m==='tutorial'){ if(window.tutOpen) tutOpen(); }
   else if(m==='social'){ if(window.socialOpen) socialOpen(); }
-  else { resetCube(); showBadge('—','Modo entrenamiento'); }
+  else { resetCube(); showBadge('—','Training mode'); }
 }
 const TM={times:[],running:false,start:0,raf:0,ready:false,holdTimer:0,scrambled:false,scr:[]};
 function fmt(ms){const s=ms/1000;if(s>=60){const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(2).padStart(5,'0');}return s.toFixed(2);}
@@ -1173,13 +1173,13 @@ function newScramble(){
   document.getElementById('scramble-text').textContent=TM.scr.join(' ');
   state=solved();renderState();resetView();
   document.getElementById('timer-display').textContent='0.00';
-  // mezcla steppable, igual que el modo entrenar (→ / ← / Auto)
+  // steppable scramble, same as train mode (→ / ← / Auto)
   casePhase=null;
   sequence=TM.scr.slice();seqIndex=0;history=[clone(state)];
   updateProgress();renderPreview();
-  showBadge('🎲','Aplica la mezcla paso a paso · → / Auto');
+  showBadge('🎲','Apply the scramble step by step · → / Auto');
 }
-// controles de mezcla del cronómetro (reusan la maquinaria del entrenador)
+// timer scramble controls (they reuse the trainer machinery)
 function tmScrNext(){ if(mode!=='timer'||TM.running)return; nextMove(); }
 function tmScrPrev(){ if(mode!=='timer'||TM.running)return; prevMove(); }
 function tmScrAuto(){ if(mode!=='timer'||TM.running)return; autoPlay(); }
@@ -1203,22 +1203,22 @@ function stopTimer(){
   if(TM.times.length>=5){
     const avg=TM.times.reduce((a,b)=>a+b,0)/5;
     onRoundComplete(avg);
-    toast('Media de 5: '+fmt(avg)+' ✓ — contador reiniciado');
-    showBadge('Σ','Media de 5: '+fmt(avg));
+    toast('Average of 5: '+fmt(avg)+' ✓ — counter reset');
+    showBadge('Σ','Average of 5: '+fmt(avg));
     setTimeout(()=>{TM.times=[];renderTimes();newScramble();},2600);
   }else{
-    showBadge('✓',fmt(ms)+' — siguiente mezcla');
+    showBadge('✓',fmt(ms)+' — next scramble');
     setTimeout(newScramble,800);
   }
 }
-function resetTimes(){TM.times=[];renderTimes();toast('Tiempos borrados');}
+function resetTimes(){TM.times=[];renderTimes();toast('Times cleared');}
 function renderTimes(){
   const list=document.getElementById('tt-list');
   document.getElementById('tt-count').textContent=TM.times.length+'/5';
-  if(!TM.times.length){list.innerHTML='<span class="tt-empty">aún ninguno</span>';document.getElementById('tt-avg').innerHTML='';return;}
+  if(!TM.times.length){list.innerHTML='<span class="tt-empty">none yet</span>';document.getElementById('tt-avg').innerHTML='';return;}
   list.innerHTML=TM.times.map((t,i)=>`<div class="tt-row"><span class="i">${i+1}.</span><span>${fmt(t)}</span></div>`).join('');
   const avg=TM.times.reduce((a,b)=>a+b,0)/TM.times.length;
-  document.getElementById('tt-avg').innerHTML=`<span>media (${TM.times.length})</span><span>${fmt(avg)}</span>`;
+  document.getElementById('tt-avg').innerHTML=`<span>avg (${TM.times.length})</span><span>${fmt(avg)}</span>`;
 }
 function setFlash(c){document.getElementById('flash').className=c||'';}
 // mantener A+L
@@ -1237,7 +1237,7 @@ function timerKeyDown(e){
     e.preventDefault();return;
   }
   if(e.key===' '){e.preventDefault();if(TM.running)stopTimer();return;}
-  if(k==='r'){e.preventDefault();if(TM.running){TM.running=false;cancelAnimationFrame(TM.raf);document.body.classList.remove('running');}newScramble();toast('Nueva mezcla (no cuenta)');return;}
+  if(k==='r'){e.preventDefault();if(TM.running){TM.running=false;cancelAnimationFrame(TM.raf);document.body.classList.remove('running');}newScramble();toast('New scramble (does not count)');return;}
 }
 function timerKeyUp(e){
   const k=e.key.toLowerCase();
@@ -1267,7 +1267,7 @@ function renderAuth(u){
   const login=document.getElementById('auth-login'),prof=document.getElementById('auth-profile');
   if(u){
     login.style.display='none';prof.style.display='flex';
-    document.getElementById('auth-name').textContent=u.name||u.email||'Usuario';
+    document.getElementById('auth-name').textContent=u.name||u.email||'User';
     const av=document.getElementById('auth-avatar');
     if(u.photo){av.src=u.photo;av.style.display='';}else{av.style.display='none';}
   }else{
@@ -1277,10 +1277,10 @@ function renderAuth(u){
 }
 function rkLogin(){
   const b=document.getElementById('auth-login');
-  if(!window.RKAuth){alert('Cargando autenticación, espera un segundo…');return;}
-  b.disabled=true;b.textContent='Conectando…';
+  if(!window.RKAuth){alert('Loading authentication, wait a second…');return;}
+  b.disabled=true;b.textContent='Connecting…';
   window.RKAuth.signIn()
-    .catch(e=>alert('Error al iniciar sesión:\n'+(e&&e.message||e)))
+    .catch(e=>alert('Sign-in error:\n'+(e&&e.message||e)))
     .finally(()=>{if(!window.RKAuth.user){b.innerHTML=LOGIN_HTML;b.disabled=false;}});
 }
 function rkLogout(){window.RKAuth&&window.RKAuth.signOut();}
@@ -1290,7 +1290,7 @@ window.addEventListener('rk-fb-error',e=>{toast('⚠ '+e.detail);});
 
 <!-- ════ PROGRESO: records · racha · salvarachas (cloud + localStorage) ════ -->
 <script>
-// almacenamiento: usa RKCloud (nube) si existe, si no localStorage
+// storage: use RKCloud (cloud) if present, otherwise localStorage
 function storeGet(k,d){ if(window.RKCloud) return window.RKCloud.get(k,d);
   try{const v=JSON.parse(localStorage.getItem('rk_'+k));return v==null?d:v;}catch{return d;} }
 function storeSet(k,v){ if(window.RKCloud) window.RKCloud.set(k,v);
@@ -1308,9 +1308,9 @@ function loadProgress(){
 function saveProgress(){ storeSet('records',REC); storeSet('streak',STK);
   if(window.RKSocial&&RKSocial.ready) RKSocial.syncPublic({bestSingle:REC.bestSingle,bestAo5:REC.bestAo5,streak:STK.current}); }
 
-// fecha local YYYY-MM-DD y diferencia en días entre dos de esas cadenas
+// local date YYYY-MM-DD and difference in days between two such strings
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function dayDiff(a,b){ // b - a en días (a,b = 'YYYY-MM-DD')
+function dayDiff(a,b){ // b - a in days (a,b = 'YYYY-MM-DD')
   const pa=a.split('-').map(Number),pb=b.split('-').map(Number);
   const da=Date.UTC(pa[0],pa[1]-1,pa[2]),db=Date.UTC(pb[0],pb[1]-1,pb[2]);
   return Math.round((db-da)/86400000);
@@ -1319,16 +1319,16 @@ function dayDiff(a,b){ // b - a en días (a,b = 'YYYY-MM-DD')
 function updateStatsUI(){
   const g=id=>document.getElementById(id);
   if(!g('ts-streak'))return;
-  g('ts-streak').textContent=STK.current+(STK.current===1?' día':' días');
+  g('ts-streak').textContent=STK.current+(STK.current===1?' day':' days');
   g('ts-best').textContent=REC.bestSingle!=null?fmt(REC.bestSingle):'—';
   g('ts-bestavg').textContent=REC.bestAo5!=null?fmt(REC.bestAo5):'—';
   g('ts-lastavg').textContent=REC.lastAo5!=null?fmt(REC.lastAo5):'—';
   g('ts-freeze').textContent=STK.freezes;
-  if(g('ts-longest')) g('ts-longest').textContent=(STK.longest||0)+(STK.longest===1?' día':' días');
+  if(g('ts-longest')) g('ts-longest').textContent=(STK.longest||0)+(STK.longest===1?' day':' days');
   if(g('ts-total')) g('ts-total').textContent=(REC.solveCount||0);
 }
 
-// overlay de celebración / rotura
+// celebration / break overlay
 let celT;
 function showCelebrate(icon,title,sub,broken){
   const el=document.getElementById('celebrate');
@@ -1336,19 +1336,19 @@ function showCelebrate(icon,title,sub,broken){
   document.getElementById('cel-title').textContent=title;
   document.getElementById('cel-sub').textContent=sub||'';
   el.classList.toggle('broken',!!broken);
-  // re-trigger animación
+  // re-trigger animation
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
   if(!broken && window.sfxLevel)window.sfxLevel();
   clearTimeout(celT);celT=setTimeout(()=>el.classList.remove('show'),broken?3000:2600);
 }
 
-// ── cada resolución ──
+// ── each solve ──
 function onSolve(ms){
   REC.solveCount=(REC.solveCount||0)+1;
-  if(REC.solveCount>2){ // las 2 primeras no cuentan (sin historial)
+  if(REC.solveCount>2){ // the first 2 do not count (no history)
     if(REC.bestSingle!=null && ms<REC.bestSingle){
       REC.bestSingle=ms; STK.freezes+=1; saveProgress(); updateStatsUI();
-      showCelebrate('🏅','¡Nuevo récord!',fmt(ms)+' · +1 🛟 salvarachas');
+      showCelebrate('🏅','New record!',fmt(ms)+' · +1 🛟 streak saver');
       return;
     }
     if(REC.bestSingle==null) REC.bestSingle=ms;
@@ -1357,7 +1357,7 @@ function onSolve(ms){
   saveProgress(); updateStatsUI();
 }
 
-// ── al completar una ronda de 5 ──
+// ── when a round of 5 is completed ──
 async function onRoundComplete(avg){
   REC.lastAo5=avg;
   let beatAvg=false;
@@ -1366,51 +1366,51 @@ async function onRoundComplete(avg){
   await processStreakRound();
   if(beatAvg) STK.freezes+=1;
   saveProgress(); updateStatsUI();
-  if(beatAvg) setTimeout(()=>showCelebrate('⭐','¡Mejor media!',fmt(avg)+' · +1 🛟 salvarachas'),300);
+  if(beatAvg) setTimeout(()=>showCelebrate('⭐','Best average!',fmt(avg)+' · +1 🛟 streak saver'),300);
 }
 
-// suma de racha al cerrar una ronda (1 ronda/día cuenta para racha)
+// add to the streak when a round closes (1 round/day counts toward the streak)
 async function processStreakRound(){
   const t=todayStr();
-  if(STK.lastDate===t) return; // ya contó hoy
+  if(STK.lastDate===t) return; // already counted today
   const prev=STK.current;
   if(!STK.lastDate){ STK.current=1; }
   else{
     const gap=dayDiff(STK.lastDate,t);
     if(gap===1) STK.current+=1;
-    else if(gap>1){ // hueco: pregunta si gastar salvarachas
-      if(STK.freezes>0 && await askFreeze('Te saltaste un día. ¿Gastar 1 salvarachas para mantener tu racha de '+STK.current+' días?')){
-        STK.freezes-=1; STK.current+=1; showCelebrate('🛟','Racha salvada','usaste 1 salvarachas');
+    else if(gap>1){ // gap: ask whether to spend a streak saver
+      if(STK.freezes>0 && await askFreeze('You skipped a day. Spend 1 streak saver to keep your '+STK.current+'-day streak?')){
+        STK.freezes-=1; STK.current+=1; showCelebrate('🛟','Streak saved','you used 1 streak saver');
       } else STK.current=1;
     } // gap<=0 (reloj raro) → no toca
   }
   STK.lastDate=t;
   STK.longest=Math.max(STK.longest||0,STK.current);
-  // salvarachas cada 30 días de racha
+  // streak saver every 30 days of streak
   if(Math.floor(STK.current/30)>Math.floor(prev/30)){
     STK.freezes+=1;
-    setTimeout(()=>showCelebrate('🛟','¡Salvarachas conseguido!','racha de '+STK.current+' días'),600);
+    setTimeout(()=>showCelebrate('🛟','Streak saver earned!','streak of '+STK.current+' days'),600);
   }
 }
 
-// comprobación al entrar: ¿racha rota? anímala. si no, anima la racha viva.
+// check on entry: streak broken? animate it. Otherwise animate the live streak.
 async function maybeStreakEntry(){
   if(streakEntryShown) return; streakEntryShown=true;
   const t=todayStr();
   if(STK.lastDate){
     const gap=dayDiff(STK.lastDate,t);
-    if(gap>1){ // se saltó al menos un día
-      if(STK.freezes>0 && await askFreeze('Te saltaste un día. ¿Gastar 1 salvarachas para no perder tu racha de '+STK.current+' días?')){
+    if(gap>1){ // skipped at least one day
+      if(STK.freezes>0 && await askFreeze('You skipped a day. Spend 1 streak saver to avoid losing your '+STK.current+'-day streak?')){
         STK.freezes-=1; STK.lastDate=todayStrYesterday(); saveProgress(); updateStatsUI();
-        showCelebrate('🛟','Racha salvada','usaste 1 salvarachas para no perder '+STK.current+' días'); return; }
+        showCelebrate('🛟','Streak saved','you used 1 streak saver to keep '+STK.current+' days'); return; }
       const lost=STK.current; STK.current=0; saveProgress(); updateStatsUI();
-      if(lost>0) showCelebrate('💔','Racha rota','perdiste '+lost+(lost===1?' día':' días')+' · ¡vuelve a empezar!',true);
+      if(lost>0) showCelebrate('💔','Streak broken','you lost '+lost+(lost===1?' day':' days')+' · start again!',true);
       return;
     }
   }
-  if(STK.current>0) showCelebrate('🔥','Racha de '+STK.current+(STK.current===1?' día':' días'),'¡sigue así!');
+  if(STK.current>0) showCelebrate('🔥','Streak of '+STK.current+(STK.current===1?' day':' days'),'keep it up!');
 }
-// modal de confirmación para gastar salvarachas (promesa)
+// confirmation modal to spend a streak saver (promise)
 function askFreeze(msg){
   return new Promise(res=>{
     const m=document.getElementById('freeze-modal');
@@ -1423,12 +1423,12 @@ function askFreeze(msg){
 }
 function todayStrYesterday(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-// recargar progreso cuando cambia la sesión (login trae datos de la nube)
+// reload progress when the session changes (login brings data from the cloud)
 window.addEventListener('rk-auth',()=>{ streakEntryShown=false; loadProgress(); if(mode==='timer') maybeStreakEntry(); });
-loadProgress(); // arranque (localStorage hasta que la nube esté lista)
+loadProgress(); // startup (localStorage until the cloud is ready)
 </script>
 
-<!-- ════ MODO EXAMEN (algoritmos que te sabes) ════ -->
+<!-- ════ EXAM MODE (algorithms you know) ════ -->
 <script>
 let examTabK='oll', examCurrent=null, examSetup=[];
 function examKnown(){ return Object.assign({oll:[],pll:[],f2l:[]}, storeGet('known',{})); }
@@ -1457,10 +1457,10 @@ function buildExamGrid(){
   updateExamCount();
 }
 function updateExamCount(){ const n=(examKnown()[examTabK]||[]).length, tot=examItems(examTabK).length;
-  document.getElementById('exam-count').textContent=n+'/'+tot+' marcados'; }
+  document.getElementById('exam-count').textContent=n+'/'+tot+' marked'; }
 function examSelectAll(){ const k=examKnown(); k[examTabK]=examItems(examTabK).map(it=>it.id); examSetKnown(k); buildExamGrid(); }
 function examClear(){ const k=examKnown(); k[examTabK]=[]; examSetKnown(k); buildExamGrid(); }
-function examToMenu(){ document.body.classList.remove('exam-running'); examHideSteps(); casePhase=null; sequence=[]; examTab(examTabK); resetCube(); showBadge('📝','Modo examen · marca lo que te sabes'); }
+function examToMenu(){ document.body.classList.remove('exam-running'); examHideSteps(); casePhase=null; sequence=[]; examTab(examTabK); resetCube(); showBadge('📝','Exam mode · mark what you know'); }
 function examHideSteps(){ const e=document.getElementById('exam-step-controls'); if(e)e.style.display='none'; }
 function examShowSteps(){ const e=document.getElementById('exam-step-controls'); if(e)e.style.display='block'; }
 function examBack(){ examToMenu(); }
@@ -1468,11 +1468,11 @@ function examPool(){ const k=examKnown(),pool=[];
   ['oll','pll','f2l'].forEach(t=>{ const set=new Set(k[t]||[]); examItems(t).forEach(it=>{ if(set.has(it.id))pool.push(it); }); });
   return pool; }
 function examStart(){ const pool=examPool();
-  if(!pool.length){ toast('Marca al menos un algoritmo'); return; }
+  if(!pool.length){ toast('Mark at least one algorithm'); return; }
   document.body.classList.add('exam-running'); examNextFrom(pool); }
 function examNext(){ examNextFrom(examPool()); }
 function examNextFrom(pool){
-  if(!pool.length){ toast('Sin algoritmos marcados'); examToMenu(); return; }
+  if(!pool.length){ toast('No algorithms marked'); examToMenu(); return; }
   let pick;
   if(pool.length===1) pick=pool[0];
   else { do{ pick=pool[Math.floor(Math.random()*pool.length)]; }while(examCurrent&&pick.kind===examCurrent.kind&&String(pick.id)===String(examCurrent.id)); }
@@ -1480,21 +1480,21 @@ function examNextFrom(pool){
   stopAuto();clearQueue();casePhase=null;
   caseSolve=parseSeq(pick.o.alg); caseLabel=pick.label;
   examSetup=invSeq(caseSolve);
-  // estado determinista: parte de ollBase y aplica la configuración (inverso del alg)
+  // deterministic state: start from ollBase and apply the setup (inverse of the alg)
   state=applyAlg(ollBase(),examSetup.join(' ')); renderState(); resetView();
   sequence=[]; seqIndex=0; history=[clone(state)];
   document.getElementById('move-input').value='';
   examHideSteps(); updateProgress(); renderPreview();
-  document.getElementById('ex-run-info').innerHTML=`Resuelve este caso<br>`+
-    `<span class="ex-cfg">Configuración: ${examSetup.join(' ')||'—'}</span><br>`+
-    `<span style="color:var(--muted);font-size:11px">recuerda el algoritmo · 👁 para verlo paso a paso</span>`;
-  showBadge('📝','Resuélvelo');
+  document.getElementById('ex-run-info').innerHTML=`Solve this case<br>`+
+    `<span class="ex-cfg">Setup: ${examSetup.join(' ')||'—'}</span><br>`+
+    `<span style="color:var(--muted);font-size:11px">recall the algorithm · 👁 to see it step by step</span>`;
+  showBadge('📝','Solve it');
 }
 function examSolution(){
   if(!examCurrent)return;
   const alg=examCurrent.o.alg;
   stopAuto();clearQueue();
-  // reinicia al estado de configuración (determinista) antes de resolver paso a paso → sin desajustes
+  // reset to the setup state (deterministic) before solving step by step → no mismatches
   state=applyAlg(ollBase(),examSetup.join(' ')); renderState(); resetView();
   casePhase='solve';
   sequence=caseSolve.slice(); seqIndex=0; history=[clone(state)];
@@ -1502,33 +1502,33 @@ function examSolution(){
   updateProgress(); renderPreview(); examShowSteps();
   document.getElementById('ex-run-info').innerHTML=`<b>${examCurrent.label}</b><br>`+
     `<span style="color:var(--accent);font-family:var(--mono);font-size:12px">${alg}</span><br>`+
-    `<span style="color:var(--muted);font-size:11px">→ / ← / Auto · paso a paso</span>`;
-  showBadge(examCurrent.label,'paso a paso: → / Auto');
+    `<span style="color:var(--muted);font-size:11px">→ / ← / Auto · step by step</span>`;
+  showBadge(examCurrent.label,'step by step: → / Auto');
 }
-function examAuto(){ autoPlay(); const b=document.getElementById('btn-auto-ex'); if(b)b.textContent=autoTimer?'⏸ Pausar':'▶ Auto'; }
+function examAuto(){ autoPlay(); const b=document.getElementById('btn-auto-ex'); if(b)b.textContent=autoTimer?'⏸ Pause':'▶ Auto'; }
 </script>
 
-<!-- ════ MODO TUTORIAL (método principiante por capas) ════ -->
+<!-- ════ TUTORIAL MODE (beginner layer-by-layer method) ════ -->
 <script>
 const TUT_STEPS=[
- {title:'Cómo funciona',top:'white',alg:'',
-  text:'El método por capas resuelve el cubo en 3 fases: 1) cruz y esquinas blancas (primera capa), 2) aristas de la capa del medio, 3) la última capa amarilla (cruz, orientar y permutar). Usa las flechas para avanzar; en cada paso el cubo te demuestra el algoritmo. Pulsa ↻ para repetir la animación.'},
- {title:'1 · Cruz blanca',top:'white',alg:'F2',
-  text:'Forma una cruz en la cara blanca (arriba), con el segundo color de cada arista alineado a su centro lateral. Lleva cada arista girando la cara lateral hacia arriba. Demostración: insertar una arista con F2.'},
- {title:'2 · Esquinas blancas',top:'white',alg:"R U R' U'",
-  text:'Pon cada esquina blanca justo debajo de su hueco y repite R U R\' U\' hasta que entre con el blanco mirando arriba. Este es el patrón base que usarás mucho.'},
- {title:'3 · Aristas del medio (derecha)',top:'white',alg:"U R U' R' U' F' U F",
-  text:'Cuando una arista del medio debe ir hacia la DERECHA: U R U\' R\' U\' F\' U F.'},
- {title:'3 · Aristas del medio (izquierda)',top:'white',alg:"U' L' U L U F U' F'",
-  text:'Cuando debe ir hacia la IZQUIERDA: U\' L\' U L U F U\' F\'.'},
- {title:'4 · Cruz amarilla',top:'yellow',alg:"F R U R' U' F'",
-  text:'Gira el cubo con el amarillo arriba. Repite F R U R\' U\' F\' para pasar de punto → L → línea → cruz amarilla.'},
- {title:'5 · Orientar la cara amarilla',top:'yellow',alg:"R U R' U R U2 R'",
-  text:'Con una esquina amarilla ya resuelta atrás-derecha, repite R U R\' U R U2 R\' (Sune) hasta que TODA la cara superior sea amarilla.'},
- {title:'6 · Colocar las esquinas',top:'yellow',alg:"U R U' L' U R' U' L",
-  text:'Ahora coloca las esquinas en su sitio (aunque estén giradas): U R U\' L\' U R\' U\' L. Repite hasta que las 4 esquinas coincidan con sus caras.'},
- {title:'7 · Colocar las aristas (¡fin!)',top:'yellow',alg:"R U' R U R U R U' R' U' R2",
-  text:'Último paso: coloca las aristas finales con R U\' R U R U R U\' R\' U\' R2. Cuando encajen, ¡el cubo está resuelto!'},
+ {title:'How it works',top:'white',alg:'',
+  text:'The layer-by-layer method solves the cube in 3 phases: 1) white cross and corners (first layer), 2) middle-layer edges, 3) the yellow last layer (cross, orient and permute). Use the arrows to advance; at each step the cube demonstrates the algorithm. Press ↻ to replay the animation.'},
+ {title:'1 · White cross',top:'white',alg:'F2',
+  text:'Form a cross on the white face (top), with the second color of each edge aligned to its side center. Bring each edge up by turning the side face. Demo: inserting an edge with F2.'},
+ {title:'2 · White corners',top:'white',alg:"R U R' U'",
+  text:'Put each white corner right below its slot and repeat R U R\' U\' until it goes in with white facing up. This is the base pattern you will use a lot.'},
+ {title:'3 · Middle edges (right)',top:'white',alg:"U R U' R' U' F' U F",
+  text:'When a middle edge must go to the RIGHT: U R U\' R\' U\' F\' U F.'},
+ {title:'3 · Middle edges (left)',top:'white',alg:"U' L' U L U F U' F'",
+  text:'When it must go to the LEFT: U\' L\' U L U F U\' F\'.'},
+ {title:'4 · Yellow cross',top:'yellow',alg:"F R U R' U' F'",
+  text:'Turn the cube with yellow on top. Repeat F R U R\' U\' F\' to go from dot → L → line → yellow cross.'},
+ {title:'5 · Orient the yellow face',top:'yellow',alg:"R U R' U R U2 R'",
+  text:'With one yellow corner already solved at the back-right, repeat R U R\' U R U2 R\' (Sune) until the WHOLE top face is yellow.'},
+ {title:'6 · Position the corners',top:'yellow',alg:"U R U' L' U R' U' L",
+  text:'Now put the corners in their place (even if twisted): U R U\' L\' U R\' U\' L. Repeat until all 4 corners match their faces.'},
+ {title:'7 · Position the edges (finish!)',top:'yellow',alg:"R U' R U R U R U' R' U' R2",
+  text:'Last step: place the final edges with R U\' R U R U R U\' R\' U\' R2. When they fit, the cube is solved!'},
 ];
 let tutCur=0;
 function buildTutList(){
@@ -1543,15 +1543,15 @@ function tutGo(i){
   document.querySelectorAll('#tut-steplist .tut-chip').forEach((c,j)=>c.classList.toggle('active',j===tutCur));
   document.getElementById('tut-title').textContent=s.title;
   document.getElementById('tut-text').textContent=s.text;
-  document.getElementById('tut-alg').textContent=s.alg?('Algoritmo: '+s.alg):'(sin algoritmo — solo lectura)';
+  document.getElementById('tut-alg').textContent=s.alg?('Algorithm: '+s.alg):'(no algorithm — read only)';
   stopAuto();clearQueue();casePhase=null;
   let base=s.top==='yellow'?ollBase():solved();
   if(s.alg) base=applyAlg(base,invSeq(parseSeq(s.alg)).join(' '));
   state=base;renderState();resetView();
   showBadge('🎓',s.title);
-  if(s.alg) setTimeout(()=>{ if(mode==='tutorial') animateAlg(parseSeq(s.alg),()=>showBadge('✓','Paso demostrado')); },550);
+  if(s.alg) setTimeout(()=>{ if(mode==='tutorial') animateAlg(parseSeq(s.alg),()=>showBadge('✓','Step demonstrated')); },550);
 }
-function tutNext(){ if(tutCur<TUT_STEPS.length-1) tutGo(tutCur+1); else toast('Tutorial completado ✓'); }
+function tutNext(){ if(tutCur<TUT_STEPS.length-1) tutGo(tutCur+1); else toast('Tutorial complete ✓'); }
 function tutPrev(){ if(tutCur>0) tutGo(tutCur-1); }
 function tutReplay(){ tutGo(tutCur); }
 window.tutOpen=tutOpen;
@@ -1562,7 +1562,7 @@ window.tutOpen=tutOpen;
 let socPodKind='single', socRows=[];
 let socPendingPhoto=null;
 function socialOpen(){
-  resetCube(); showBadge('👥','Amigos');
+  resetCube(); showBadge('👥','Friends');
   const logged = window.RKSocial && RKSocial.ready;
   document.getElementById('social-locked').style.display = logged?'none':'block';
   document.getElementById('social-content').style.display = logged?'block':'none';
@@ -1586,22 +1586,22 @@ document.getElementById('soc-img-file').addEventListener('change',e=>{
       ctx.drawImage(img,(S-w)/2,(S-h)/2,w,h);
       socPendingPhoto=c.toDataURL('image/jpeg',0.82);
       const av=document.getElementById('soc-edit-av');av.src=socPendingPhoto;av.style.visibility='';
-      toast('Imagen lista · pulsa Guardar perfil'); };
-    img.onerror=()=>toast('No se pudo leer la imagen');
+      toast('Image ready · press Save profile'); };
+    img.onerror=()=>toast('Could not read the image');
     img.src=rd.result; };
   rd.readAsDataURL(f);
   e.target.value='';
 });
 async function socialSaveProfile(){
   const name=document.getElementById('soc-name-input').value.trim();
-  try{ await RKSocial.setProfile({ name:name||null, photo:socPendingPhoto }); socPendingPhoto=null; toast('Perfil guardado ✓'); socialRefresh(); }
+  try{ await RKSocial.setProfile({ name:name||null, photo:socPendingPhoto }); socPendingPhoto=null; toast('Profile saved ✓'); socialRefresh(); }
   catch(e){ toast(e.message||String(e)); }
 }
 let socReqs=[];
 async function socialRefresh(){
   if(!(window.RKSocial && RKSocial.ready)) return;
   const board=document.getElementById('soc-board');
-  board.innerHTML='<div class="soc-empty">cargando…</div>';
+  board.innerHTML='<div class="soc-empty">loading…</div>';
   try{ socReqs = await RKSocial.incomingRequests(); }catch(e){ socReqs=[]; }
   renderRequests();
   try{ socRows = await RKSocial.leaderboard(); }
@@ -1621,19 +1621,19 @@ function renderFriendCubes(){
   const rows=socRows||[];
   if(!rows.length){ el.innerHTML=''; return; }
   el.innerHTML='<div class="fc-wrap">'+rows.map((r,i)=>{
-    const name=escHtml(r.name||'Anónimo')+(r.me?' (tú)':'');
+    const name=escHtml(r.name||'Anonymous')+(r.me?' (you)':'');
     return `<div class="fc" style="animation-delay:${(i*0.4).toFixed(2)}s">
       <div class="fc-scene"><div class="fc-cube" style="animation-delay:-${(i*0.9).toFixed(2)}s">${miniCubeFaces()}</div></div>
       <div class="fc-name">${name}</div>
     </div>`;
   }).join('')+'</div>';
 }
-// limpiar cubos del escenario al salir de Amigos
+// clear the stage cubes when leaving Friends
 function clearStageCubes(){ const el=document.getElementById('stage-cubes'); if(el)el.innerHTML=''; }
 function renderRequests(){
   const el=document.getElementById('soc-requests');
   if(!socReqs.length){ el.innerHTML=''; return; }
-  el.innerHTML='<div class="soc-req-title">Solicitudes ('+socReqs.length+')</div>'+
+  el.innerHTML='<div class="soc-req-title">Requests ('+socReqs.length+')</div>'+
     socReqs.map((r,i)=>{
       const av=r.fromPhoto?`<img class="soc-av" src="${r.fromPhoto}">`:`<div class="soc-av"></div>`;
       return `<div class="soc-req">${av}<span class="soc-name">${r.fromName||r.fromCode||'Alguien'}</span>
@@ -1643,12 +1643,12 @@ function renderRequests(){
 }
 async function socialAccept(i){
   const r=socReqs[i]; if(!r)return;
-  try{ await RKSocial.acceptRequest(r); toast('Ahora sois amigos ✓'); socialRefresh(); }
+  try{ await RKSocial.acceptRequest(r); toast('You are now friends ✓'); socialRefresh(); }
   catch(e){ toast(e.message||String(e)); }
 }
 async function socialReject(i){
   const r=socReqs[i]; if(!r)return;
-  try{ await RKSocial.rejectRequest(r); toast('Solicitud rechazada'); socialRefresh(); }
+  try{ await RKSocial.rejectRequest(r); toast('Request declined'); socialRefresh(); }
   catch(e){ toast(e.message||String(e)); }
 }
 function socialPodium(k){ socPodKind=k;
@@ -1656,47 +1656,47 @@ function socialPodium(k){ socPodKind=k;
   renderPodium(); }
 function renderPodium(){
   const board=document.getElementById('soc-board');
-  if(!socRows.length){ board.innerHTML='<div class="soc-empty">aún no hay datos · añade amigos por código</div>'; return; }
+  if(!socRows.length){ board.innerHTML='<div class="soc-empty">no data yet · add friends by code</div>'; return; }
   const lower = socPodKind!=='streak'; // tiempos: menor es mejor; racha: mayor es mejor
   const key = socPodKind==='single'?'bestSingle':socPodKind==='ao5'?'bestAo5':'streak';
   const rows = socRows.slice().filter(r=>r[key]!=null);
   rows.sort((a,b)=> lower ? (a[key]-b[key]) : (b[key]-a[key]));
-  if(!rows.length){ board.innerHTML='<div class="soc-empty">nadie tiene este dato todavía</div>'; return; }
+  if(!rows.length){ board.innerHTML='<div class="soc-empty">nobody has this stat yet</div>'; return; }
   board.innerHTML = rows.map((r,i)=>{
-    const val = socPodKind==='streak' ? (r.streak+(r.streak===1?' día':' días')) : fmt(r[key]);
+    const val = socPodKind==='streak' ? (r.streak+(r.streak===1?' day':' days')) : fmt(r[key]);
     const av = r.photo ? `<img class="soc-av" src="${r.photo}">` : `<div class="soc-av"></div>`;
     const on = r.lastSeen && (Date.now()-r.lastSeen < 90000);
-    const dot = `<span class="soc-dot${on?' on':''}" title="${on?'En línea':'Desconectado'}"></span>`;
-    const chat = r.me ? '' : `<button class="btn-sm soc-chat" onclick="chatOpen('${r.uid}')" title="Chatear">💬</button>`;
-    const rm = r.me ? '' : `<button class="btn-sm red soc-rm" onclick="socialRemove('${r.uid}')" title="Eliminar amigo">✕</button>`;
+    const dot = `<span class="soc-dot${on?' on':''}" title="${on?'Online':'Offline'}"></span>`;
+    const chat = r.me ? '' : `<button class="btn-sm soc-chat" onclick="chatOpen('${r.uid}')" title="Chat">💬</button>`;
+    const rm = r.me ? '' : `<button class="btn-sm red soc-rm" onclick="socialRemove('${r.uid}')" title="Remove friend">✕</button>`;
     return `<div class="soc-row${r.me?' me':''} top${i+1}">
       <span class="soc-rank">${i+1}</span>${dot}${av}
-      <span class="soc-name">${(r.name||'Anónimo')}${r.me?' (tú)':''}</span>
+      <span class="soc-name">${(r.name||'Anonymous')}${r.me?' (you)':''}</span>
       <span class="soc-val">${val}</span>${chat}${rm}</div>`;
   }).join('');
 }
 async function socialRemove(uid){
-  if(!confirm('¿Eliminar este amigo?')) return;
-  try{ await RKSocial.removeFriend(uid); toast('Amigo eliminado'); socialRefresh(); }
+  if(!confirm('Remove this friend?')) return;
+  try{ await RKSocial.removeFriend(uid); toast('Friend removed'); socialRefresh(); }
   catch(e){ toast(e.message||String(e)); }
 }
 function socialCopy(){
   const c=document.getElementById('soc-code').textContent;
-  if(navigator.clipboard) navigator.clipboard.writeText(c).then(()=>toast('Código copiado'),()=>toast(c));
+  if(navigator.clipboard) navigator.clipboard.writeText(c).then(()=>toast('Code copied'),()=>toast(c));
   else toast(c);
 }
 async function socialAdd(){
   const inp=document.getElementById('soc-add-input');
   const code=inp.value.trim();
-  if(!code){ toast('Escribe un código'); return; }
-  try{ const f=await RKSocial.sendRequest(code); toast('Solicitud enviada a '+(f.name||code)); inp.value=''; }
+  if(!code){ toast('Type a code'); return; }
+  try{ const f=await RKSocial.sendRequest(code); toast('Request sent to '+(f.name||code)); inp.value=''; }
   catch(e){ toast(e.message||String(e)); }
 }
 async function checkNotifications(){
   if(!(window.RKSocial && RKSocial.ready)) return;
   let ns; try{ ns=await RKSocial.notifications(); }catch(e){ return; }
   ns.forEach((n,i)=>{
-    setTimeout(()=>toast('✅ '+(n.fromName||'Alguien')+' aceptó tu solicitud de amistad'), 400+i*2400);
+    setTimeout(()=>toast('✅ '+(n.fromName||'Someone')+' accepted your friend request'), 400+i*2400);
     RKSocial.clearNotification(n.id);
   });
 }
@@ -1706,13 +1706,13 @@ function startSocialPresence(){ clearInterval(socPresenceTimer); socPresenceTime
 function stopSocialPresence(){ clearInterval(socPresenceTimer); socPresenceTimer=0; }
 window.stopSocialPresence=stopSocialPresence;
 function chatOpen(uid){
-  if(!(window.RKSocial&&RKSocial.ready)){ toast('Inicia sesión'); return; }
+  if(!(window.RKSocial&&RKSocial.ready)){ toast('Sign in'); return; }
   const row=(socRows||[]).find(r=>r.uid===uid)||{};
   chatUid=uid;
-  document.getElementById('chat-title').textContent=row.name||'Amigo';
+  document.getElementById('chat-title').textContent=row.name||'Friend';
   const on=row.lastSeen&&(Date.now()-row.lastSeen<90000);
   document.getElementById('chat-dot').className='soc-dot'+(on?' on':'');
-  document.getElementById('chat-msgs').innerHTML='<div class="soc-empty">cargando…</div>';
+  document.getElementById('chat-msgs').innerHTML='<div class="soc-empty">loading…</div>';
   document.getElementById('chat-panel').classList.add('show');
   if(chatUnsub){ try{chatUnsub();}catch(e){} }
   chatUnsub=RKSocial.watchMessages(uid, msgs=>renderChat(msgs));
@@ -1722,7 +1722,7 @@ function chatClose(){ if(chatUnsub){try{chatUnsub();}catch(e){}chatUnsub=null;} 
 window.chatClose=chatClose;
 function renderChat(msgs){
   const box=document.getElementById('chat-msgs'), me=RKSocial.myUid;
-  if(!msgs.length){ box.innerHTML='<div class="soc-empty">Sin mensajes. ¡Saluda! 👋</div>'; return; }
+  if(!msgs.length){ box.innerHTML='<div class="soc-empty">No messages. Say hi! 👋</div>'; return; }
   box.innerHTML=msgs.map(m=>{
     const inner = m.img ? `<img class="chat-img" src="${m.img}" onclick="imgZoom(this.src)">` : escHtml(m.text||'');
     return `<div class="chat-msg${m.from===me?' me':''}">${inner}</div>`;
@@ -1732,7 +1732,7 @@ function renderChat(msgs){
 async function chatSend(){
   const inp=document.getElementById('chat-input'), t=inp.value.trim();
   if(!t||!chatUid) return; inp.value='';
-  try{ await RKSocial.sendMessage(chatUid,t); }catch(e){ toast('No se pudo enviar: '+(e&&e.message||e)); }
+  try{ await RKSocial.sendMessage(chatUid,t); }catch(e){ toast('Could not send: '+(e&&e.message||e)); }
 }
 document.getElementById('chat-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); chatSend(); } });
 
@@ -1740,14 +1740,14 @@ document.getElementById('chat-input').addEventListener('keydown',e=>{ if(e.key==
 let partyOther=null, partyUnsub=null, partyState=null, partyResults=[];
 function partyFromChat(){ if(chatUid) partyOpen(chatUid); }
 function partyOpen(other){
-  if(!(window.RKSocial&&RKSocial.ready)){ toast('Inicia sesión'); return; }
+  if(!(window.RKSocial&&RKSocial.ready)){ toast('Sign in'); return; }
   partyOther=other;
   try{ RKSocial.partyJoin(other); RKSocial.inviteParty(other); }catch(e){}
   const mb=document.getElementById('music-bar'); if(mb)mb.classList.add('collapsed');
   document.getElementById('party-panel').classList.add('show');
   if(partyUnsub){ try{partyUnsub();}catch(e){} }
   partyUnsub=RKSocial.watchParty(other, st=>partyApply(st));
-  toast('Sala de música abierta 🎵');
+  toast('Music room open 🎵');
 }
 function partyClose(){ if(partyUnsub){try{partyUnsub();}catch(e){}partyUnsub=null;} partyOther=null; partyState=null; document.getElementById('party-panel').classList.remove('show'); }
 window.partyClose=partyClose;
@@ -1767,22 +1767,22 @@ function partyApply(st){
 }
 function renderPartyQueue(){
   const box=document.getElementById('party-queue'), st=partyState;
-  if(!st||!st.queue||!st.queue.length){ box.innerHTML='<div class="soc-empty">Lista vacía. Añade canciones 🎶</div>'; return; }
+  if(!st||!st.queue||!st.queue.length){ box.innerHTML='<div class="soc-empty">Queue empty. Add some songs 🎶</div>'; return; }
   box.innerHTML=st.queue.map((s,i)=>`<div class="music-item${i===st.idx?' playing':''}"><span class="mi-t">${escHtml(s.title)}</span><span class="mi-a">${escHtml(s.author||'')}</span></div>`).join('');
 }
 async function partyDoSearch(){
   const q=document.getElementById('party-q').value.trim(), box=document.getElementById('party-results');
-  if(!q){ toast('Escribe algo'); return; }
-  box.innerHTML='<div class="music-loading">Buscando…</div>';
+  if(!q){ toast('Type something'); return; }
+  box.innerHTML='<div class="music-loading">Searching…</div>';
   let res=null; try{ res=await musicSearchApi(q); }catch(e){}
-  if(!res||!res.length){ box.innerHTML='<div class="music-loading">Sin resultados.</div>'; return; }
+  if(!res||!res.length){ box.innerHTML='<div class="music-loading">No results.</div>'; return; }
   partyResults=res;
   box.innerHTML=res.map((s,i)=>`<div class="music-item" onclick="partyAdd(${i})"><span class="mi-t">＋ ${escHtml(s.title)}</span><span class="mi-a">${escHtml(s.author)}</span></div>`).join('');
 }
 async function partyAdd(i){
   const s=partyResults[i]; if(!s||!partyOther) return;
-  try{ await RKSocial.partyAddTrack(partyOther,{id:s.id,title:s.title,author:s.author||''}); toast('Añadida a la sala 🎵'); document.getElementById('party-results').innerHTML=''; document.getElementById('party-q').value=''; }
-  catch(e){ toast('No se pudo añadir: '+(e&&e.message||e)); }
+  try{ await RKSocial.partyAddTrack(partyOther,{id:s.id,title:s.title,author:s.author||''}); toast('Added to the room 🎵'); document.getElementById('party-results').innerHTML=''; document.getElementById('party-q').value=''; }
+  catch(e){ toast('Could not add: '+(e&&e.message||e)); }
 }
 async function partyTogglePlay(){
   if(!partyOther||!partyState) return;
@@ -1802,7 +1802,7 @@ document.getElementById('party-q').addEventListener('keydown',e=>{ if(e.key==='E
 document.getElementById('party-vol').addEventListener('input',e=>{ if(ytReady) try{ ytPlayer.setVolume(+e.target.value); }catch(_){} });
 
 /* ── IMÁGENES EN CHAT ── */
-function chatPickImg(){ if(!chatUid){ toast('Abre un chat primero'); return; } document.getElementById('chat-img-file').click(); }
+function chatPickImg(){ if(!chatUid){ toast('Open a chat first'); return; } document.getElementById('chat-img-file').click(); }
 document.getElementById('chat-img-file').addEventListener('change',e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f||!chatUid) return;
   const rd=new FileReader();
@@ -1812,9 +1812,9 @@ document.getElementById('chat-img-file').addEventListener('change',e=>{
       const c=document.createElement('canvas'); c.width=w; c.height=h;
       c.getContext('2d').drawImage(img,0,0,w,h);
       const data=c.toDataURL('image/jpeg',0.8);
-      RKSocial.sendChatImage(chatUid,data).catch(err=>toast('No se pudo enviar: '+(err&&err.message||err)));
+      RKSocial.sendChatImage(chatUid,data).catch(err=>toast('Could not send: '+(err&&err.message||err)));
     };
-    img.onerror=()=>toast('Imagen no válida'); img.src=rd.result; };
+    img.onerror=()=>toast('Invalid image'); img.src=rd.result; };
   rd.readAsDataURL(f);
 });
 function imgZoom(src){ document.getElementById('img-view-img').src=src; document.getElementById('img-view').classList.add('show'); }
@@ -1824,7 +1824,7 @@ let pendingParty=null;
 function showPartyInvite(from,name){
   pendingParty={from,name};
   const b=document.getElementById('party-invite');
-  b.innerHTML=`🎵 <b>${escHtml(name||'Un amigo')}</b> te invitó a escuchar música <button class="btn-sm green" onclick="acceptPartyInvite()">Unirse</button><button class="btn-sm" onclick="dismissPartyInvite()">✕</button>`;
+  b.innerHTML=`🎵 <b>${escHtml(name||'A friend')}</b> invited you to listen to music <button class="btn-sm green" onclick="acceptPartyInvite()">Join</button><button class="btn-sm" onclick="dismissPartyInvite()">✕</button>`;
   b.classList.add('show');
 }
 function acceptPartyInvite(){ if(pendingParty) partyOpen(pendingParty.from); dismissPartyInvite(); }
@@ -1844,7 +1844,7 @@ async function getMic(){ return await navigator.mediaDevices.getUserMedia({audio
 function voiceFromChat(){ if(chatUid) voiceCall(chatUid); }
 async function voiceCall(other){
   if(voiceActive){ voiceHangup(); return; }
-  try{ localStream=await getMic(); }catch(e){ toast('Sin acceso al micrófono'); return; }
+  try{ localStream=await getMic(); }catch(e){ toast('No microphone access'); return; }
   voiceOther=other; voiceActive=true; updateCallBtn();
   pc=new RTCPeerConnection(RTC_CFG);
   localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
@@ -1853,18 +1853,18 @@ async function voiceCall(other){
   try{
     const offer=await pc.createOffer(); await pc.setLocalDescription(offer);
     await RKSocial.callStart(other,{type:offer.type,sdp:offer.sdp});
-  }catch(e){ toast('No se pudo iniciar la llamada'); voiceCleanup(); return; }
-  toast('📞 Llamando…');
+  }catch(e){ toast('Could not start the call'); voiceCleanup(); return; }
+  toast('📞 Calling…');
   voiceUnsubs.push(RKSocial.watchCall(other, async d=>{
     if(!d){ voiceHangup(); return; }
-    if(d.answer && pc && !pc.currentRemoteDescription){ try{ await pc.setRemoteDescription(new RTCSessionDescription(d.answer)); toast('📞 En llamada'); }catch(e){} }
+    if(d.answer && pc && !pc.currentRemoteDescription){ try{ await pc.setRemoteDescription(new RTCSessionDescription(d.answer)); toast('📞 In call'); }catch(e){} }
   }));
   voiceUnsubs.push(RKSocial.watchCandidates(other,'calleeCandidates', c=>{ try{ pc.addIceCandidate(new RTCIceCandidate(c)); }catch(e){} }));
 }
 async function voiceAccept(other){
   dismissCallBanner();
   if(voiceActive) voiceHangup();
-  try{ localStream=await getMic(); }catch(e){ toast('Sin acceso al micrófono'); return; }
+  try{ localStream=await getMic(); }catch(e){ toast('No microphone access'); return; }
   voiceOther=other; voiceActive=true; updateCallBtn();
   pc=new RTCPeerConnection(RTC_CFG);
   localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
@@ -1875,15 +1875,15 @@ async function voiceAccept(other){
     if(data.offer && pc && !pc.currentRemoteDescription){
       try{ await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
         const ans=await pc.createAnswer(); await pc.setLocalDescription(ans);
-        await RKSocial.callSetAnswer(other,{type:ans.type,sdp:ans.sdp}); toast('📞 En llamada'); }catch(e){}
+        await RKSocial.callSetAnswer(other,{type:ans.type,sdp:ans.sdp}); toast('📞 In call'); }catch(e){}
     }
   }));
   voiceUnsubs.push(RKSocial.watchCandidates(other,'callerCandidates', c=>{ try{ pc.addIceCandidate(new RTCIceCandidate(c)); }catch(e){} }));
 }
-function voiceHangup(){ if(voiceOther) RKSocial.callEnd(voiceOther); voiceCleanup(); toast('Llamada finalizada'); }
+function voiceHangup(){ if(voiceOther) RKSocial.callEnd(voiceOther); voiceCleanup(); toast('Call ended'); }
 window.voiceHangup=voiceHangup;
 function showCallBanner(from,name){ incomingCall={from,name}; const b=document.getElementById('call-banner');
-  b.innerHTML=`📞 <b>${escHtml(name||'Un amigo')}</b> te llama <button class="btn-sm green" onclick="acceptCall()">Contestar</button><button class="btn-sm red" onclick="rejectCall()">Colgar</button>`; b.classList.add('show'); }
+  b.innerHTML=`📞 <b>${escHtml(name||'A friend')}</b> is calling you <button class="btn-sm green" onclick="acceptCall()">Answer</button><button class="btn-sm red" onclick="rejectCall()">Hang up</button>`; b.classList.add('show'); }
 function acceptCall(){ if(incomingCall){ const f=incomingCall.from; incomingCall=null; voiceAccept(f); } }
 function rejectCall(){ if(incomingCall){ try{RKSocial.callEnd(incomingCall.from);}catch(e){} incomingCall=null; } dismissCallBanner(); }
 function dismissCallBanner(){ document.getElementById('call-banner').classList.remove('show'); }
@@ -1893,8 +1893,8 @@ let notifUnsub=null;
 function handleNotif(n){
   const chatShown=document.getElementById('chat-panel').classList.contains('show');
   const openWith=chatShown && chatUid===n.from;
-  if(n.type==='accept'){ toast('✅ '+(n.fromName||'Alguien')+' aceptó tu solicitud de amistad'); }
-  else if(n.type==='msg'){ if(!openWith) toast('💬 '+(n.fromName||'Amigo')+': '+(n.text||'')); }
+  if(n.type==='accept'){ toast('✅ '+(n.fromName||'Someone')+' accepted your friend request'); }
+  else if(n.type==='msg'){ if(!openWith) toast('💬 '+(n.fromName||'Friend')+': '+(n.text||'')); }
   else if(n.type==='party'){ showPartyInvite(n.from, n.fromName); }
   else if(n.type==='call'){ showCallBanner(n.from, n.fromName); }
   if(window.RKSocial&&RKSocial.clearNotification) RKSocial.clearNotification(n.id);
@@ -1906,7 +1906,7 @@ window.addEventListener('rk-auth',()=>{
 });
 </script>
 
-<!-- ════ AJUSTES · SONIDO · MÚSICA (YouTube gratis, sin Spotify) ════ -->
+<!-- ════ SETTINGS · SOUND · MUSIC (free YouTube, no Spotify) ════ -->
 <style>
   #btn-settings{padding:6px 10px;font-size:15px;}
   #settings-pop{position:fixed;top:60px;right:16px;z-index:160;display:none;width:260px;background:rgba(19,19,28,.98);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 12px 44px rgba(0,0,0,.55);font-family:var(--mono);}
@@ -1981,53 +1981,53 @@ window.addEventListener('rk-auth',()=>{
 </style>
 
 <div id="settings-pop">
-  <div class="sp-title">⚙ Ajustes</div>
-  <label class="sp-row"><span>🔊 Sonido</span><input type="checkbox" id="set-sound" checked></label>
-  <label class="sp-row"><span>🎬 Animaciones reducidas</span><input type="checkbox" id="set-reduce"></label>
-  <div class="sp-row"><span>📦 Versión</span><span id="set-version" style="color:var(--muted)">—</span></div>
-  <button class="btn-sm" style="width:100%;margin-top:6px" onclick="checkForUpdate(true)">🔄 Buscar actualizaciones</button>
+  <div class="sp-title">⚙ Settings</div>
+  <label class="sp-row"><span>🔊 Sound</span><input type="checkbox" id="set-sound" checked></label>
+  <label class="sp-row"><span>🎬 Reduced motion</span><input type="checkbox" id="set-reduce"></label>
+  <div class="sp-row"><span>📦 Version</span><span id="set-version" style="color:var(--muted)">—</span></div>
+  <button class="btn-sm" style="width:100%;margin-top:6px" onclick="checkForUpdate(true)">🔄 Check for updates</button>
   <div id="admin-panel" style="display:none">
-    <div class="sp-title" style="margin-top:13px;border-top:1px solid var(--border);padding-top:11px">🔑 Admin · publicar versión</div>
-    <input id="adm-version" class="adm-in" placeholder="Versión nueva (ej. 1.1.0)">
-    <input id="adm-url" class="adm-in" placeholder="Enlace del instalador (.exe)">
-    <textarea id="adm-notes" class="adm-in" rows="2" placeholder="Notas / novedades"></textarea>
-    <label class="sp-row"><span>Obligatoria</span><input type="checkbox" id="adm-mand"></label>
-    <button class="btn-sm green" style="width:100%" onclick="adminPublish()">📢 Publicar</button>
+    <div class="sp-title" style="margin-top:13px;border-top:1px solid var(--border);padding-top:11px">🔑 Admin · publish version</div>
+    <input id="adm-version" class="adm-in" placeholder="New version (e.g. 1.1.0)">
+    <input id="adm-url" class="adm-in" placeholder="Installer link (.exe)">
+    <textarea id="adm-notes" class="adm-in" rows="2" placeholder="Notes / what's new"></textarea>
+    <label class="sp-row"><span>Mandatory</span><input type="checkbox" id="adm-mand"></label>
+    <button class="btn-sm green" style="width:100%" onclick="adminPublish()">📢 Publish</button>
     <div id="adm-status" class="sp-hint" style="border:0;padding-top:6px"></div>
   </div>
-  <div class="sp-hint">🎵 abajo a la derecha: busca cualquier canción o pega un link de Spotify. Gratis, sin abrir Spotify.</div>
+  <div class="sp-hint">🎵 bottom right: search any song or paste a Spotify link. Free, without opening Spotify.</div>
 </div>
 
 <div id="yt-host"><div id="yt-frame"></div></div>
 <div id="music-bar" class="collapsed">
   <div id="music-panel">
     <div class="music-search">
-      <input id="music-q" type="text" placeholder="Busca una canción…" autocomplete="off" spellcheck="false">
+      <input id="music-q" type="text" placeholder="Search for a song…" autocomplete="off" spellcheck="false">
       <button class="btn-sm green" onclick="musicDoSearch()">🔍</button>
     </div>
     <div class="music-search">
-      <input id="music-sp" type="text" placeholder="Pega link de Spotify (playlist/álbum)…" autocomplete="off" spellcheck="false">
-      <button class="btn-sm green" onclick="spotifyLoad()" title="Reproducir Spotify">▶</button>
+      <input id="music-sp" type="text" placeholder="Paste a Spotify link (playlist/album)…" autocomplete="off" spellcheck="false">
+      <button class="btn-sm green" onclick="spotifyLoad()" title="Play Spotify">▶</button>
     </div>
     <div class="music-lists">
-      <select id="music-list-sel" onchange="musicListLoad()"><option value="">— Mis listas —</option></select>
-      <button class="btn-sm" onclick="musicListSave()" title="Guardar cola actual como lista">💾</button>
-      <button class="btn-sm" onclick="musicListRename()" title="Renombrar lista">✎</button>
-      <button class="btn-sm red" onclick="musicListDelete()" title="Borrar lista">🗑</button>
+      <select id="music-list-sel" onchange="musicListLoad()"><option value="">— My lists —</option></select>
+      <button class="btn-sm" onclick="musicListSave()" title="Save current queue as a list">💾</button>
+      <button class="btn-sm" onclick="musicListRename()" title="Rename list">✎</button>
+      <button class="btn-sm red" onclick="musicListDelete()" title="Delete list">🗑</button>
     </div>
-    <div id="music-results"><div class="music-loading">Busca tu música, o pega un link de Spotify 🎧</div></div>
+    <div id="music-results"><div class="music-loading">Search your music, or paste a Spotify link 🎧</div></div>
     <div id="music-now">
-      <div id="music-title">— nada sonando —</div>
+      <div id="music-title">— nothing playing —</div>
       <div class="music-ctrls">
-        <button class="btn-sm" onclick="musicPrev()" title="Anterior">⏮</button>
-        <button class="btn-sm green" id="music-pp" onclick="musicPlayPause()" title="Play/Pausa">▶</button>
-        <button class="btn-sm" onclick="musicNext()" title="Siguiente">⏭</button>
-        <button class="btn-sm" id="music-shuf" onclick="musicToggleShuffle()" title="Aleatorio">🔀</button>
-        <input type="range" id="music-vol" min="0" max="100" value="80" title="Volumen">
+        <button class="btn-sm" onclick="musicPrev()" title="Previous">⏮</button>
+        <button class="btn-sm green" id="music-pp" onclick="musicPlayPause()" title="Play/Pause">▶</button>
+        <button class="btn-sm" onclick="musicNext()" title="Next">⏭</button>
+        <button class="btn-sm" id="music-shuf" onclick="musicToggleShuffle()" title="Shuffle">🔀</button>
+        <input type="range" id="music-vol" min="0" max="100" value="80" title="Volume">
       </div>
     </div>
   </div>
-  <button id="music-toggle" onclick="musicToggle()" title="Música">🎵</button>
+  <button id="music-toggle" onclick="musicToggle()" title="Music">🎵</button>
 </div>
 
 <script>
@@ -2045,7 +2045,7 @@ function settingsToggle(){ const p=document.getElementById('settings-pop'); p.cl
   red.addEventListener('change',()=>{ reduceMotion=red.checked; try{localStorage.setItem('rk_reduce',reduceMotion?'1':'0');}catch(e){} });
 })();
 
-/* ── SONIDO (WebAudio, sin archivos) ── */
+/* ── SOUND (WebAudio, no files) ── */
 let audioCtx=null;
 function actx(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audioCtx=null; } } return audioCtx; }
 function beepSeq(freqs,type,gain,step,dur){ if(!soundOn)return; const c=actx(); if(!c)return;
@@ -2056,7 +2056,7 @@ window.sfxTick =function(){ beepSeq([330],'square',0.04,0,0.05); };
 window.sfxChime=function(){ beepSeq([523,659,784],'sine',0.08,0.09,0.2); };
 window.sfxLevel=function(){ beepSeq([392,523,659,880],'triangle',0.1,0.08,0.28); };
 
-/* ── MÚSICA (búsqueda Piped + reproducción YouTube IFrame) ── */
+/* ── MUSIC (Piped search + YouTube IFrame playback) ── */
 let ytPlayer=null, ytReady=false, musicQueue=[], musicIdx=-1, musicShuffle=false;
 const PIPED_INSTANCES=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://pipedapi.leptons.xyz','https://api.piped.private.coffee','https://pipedapi.reallyaweso.me'];
 function musicToggle(){ document.getElementById('music-bar').classList.toggle('collapsed'); }
@@ -2074,7 +2074,7 @@ window.onYouTubeIframeAPIReady=function(){
           else if(e.data===YT.PlayerState.PLAYING) document.getElementById('music-pp').textContent='⏸';
           else if(e.data===YT.PlayerState.PAUSED) document.getElementById('music-pp').textContent='▶';
         },
-        onError:()=>{ toast('⚠ canción no disponible · siguiente'); musicNext(); }
+        onError:()=>{ toast('⚠ song unavailable · next'); musicNext(); }
       }});
   }catch(e){}
 };
@@ -2089,29 +2089,29 @@ async function musicSearchApi(q){
       const arr=(j.items||j||[]).filter(it=>it&&it.url&&String(it.url).indexOf('watch')>=0);
       if(arr.length) return arr.slice(0,18).map(it=>({
         id:(String(it.url).split('v=')[1]||'').split('&')[0],
-        title:it.title||'(sin título)', author:it.uploaderName||it.uploader||'', dur:it.duration||0,
+        title:it.title||'(untitled)', author:it.uploaderName||it.uploader||'', dur:it.duration||0,
       })).filter(x=>x.id);
-    }catch(e){ /* instancia caída → siguiente */ }
+    }catch(e){ /* dead instance → next */ }
   }
   return null;
 }
 async function musicDoSearch(){
   const q=document.getElementById('music-q').value.trim();
   const box=document.getElementById('music-results');
-  if(!q){ toast('Escribe una canción'); return; }
-  box.innerHTML='<div class="music-loading">Buscando…</div>';
+  if(!q){ toast('Type a song'); return; }
+  box.innerHTML='<div class="music-loading">Searching…</div>';
   const res=await musicSearchApi(q);
-  if(res===null){ box.innerHTML='<div class="music-loading">Búsqueda no disponible ahora mismo. Reintenta en unos segundos.</div>'; return; }
-  if(!res.length){ box.innerHTML='<div class="music-loading">Sin resultados.</div>'; return; }
+  if(res===null){ box.innerHTML='<div class="music-loading">Search unavailable right now. Try again in a few seconds.</div>'; return; }
+  if(!res.length){ box.innerHTML='<div class="music-loading">No results.</div>'; return; }
   musicQueue=res; musicIdx=-1;
   box.innerHTML=res.map((s,i)=>`<div class="music-item" onclick="musicPlayIdx(${i})"><span class="mi-t">${escHtml(s.title)}</span><span class="mi-a">${escHtml(s.author)}${s.dur?' · '+fmtDur(s.dur):''}</span></div>`).join('');
 }
 function musicHighlight(){ document.querySelectorAll('#music-results .music-item').forEach((el,j)=>el.classList.toggle('playing',j===musicIdx)); }
 function musicPlayIdx(i){
   if(i<0||i>=musicQueue.length) return;
-  if(!ytReady){ toast('Reproductor cargando, espera un segundo…'); return; }
+  if(!ytReady){ toast('Player loading, wait a second…'); return; }
   musicIdx=i; const s=musicQueue[i];
-  try{ ytPlayer.loadVideoById(s.id); ytPlayer.playVideo(); }catch(e){ toast('No se pudo reproducir'); return; }
+  try{ ytPlayer.loadVideoById(s.id); ytPlayer.playVideo(); }catch(e){ toast('Could not play'); return; }
   document.getElementById('music-title').textContent='♪ '+s.title;
   document.getElementById('music-pp').textContent='⏸';
   musicHighlight();
@@ -2130,14 +2130,14 @@ function musicPrev(){ if(musicIdx>0) musicPlayIdx(musicIdx-1); }
 function musicToggleShuffle(){
   musicShuffle=!musicShuffle;
   document.getElementById('music-shuf').classList.toggle('on',musicShuffle);
-  toast(musicShuffle?'🔀 Aleatorio ON':'Aleatorio OFF');
+  toast(musicShuffle?'🔀 Shuffle ON':'Shuffle OFF');
   if(musicShuffle && musicQueue.length) musicPlayIdx(Math.floor(Math.random()*musicQueue.length));
 }
 document.getElementById('music-vol').addEventListener('input',e=>{ if(ytReady) try{ ytPlayer.setVolume(+e.target.value); }catch(_){} });
 document.getElementById('music-q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); musicDoSearch(); } });
 document.getElementById('music-sp').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); spotifyLoad(); } });
 
-/* ── SPOTIFY: link → lista → cola de YouTube (full songs) o embed de respaldo ── */
+/* ── SPOTIFY: link → list → YouTube queue (full songs) or fallback embed ── */
 function parseSpotify(u){ const m=String(u).match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:embed\/)?(playlist|album|track)\/([A-Za-z0-9]+)/); return m?{type:m[1],id:m[2]}:null; }
 function extractSpotifyTracks(html){
   try{
@@ -2156,20 +2156,20 @@ function renderSpQueue(){
 function spotifyEmbed(p){
   const h=p.type==='track'?'80':'352';
   document.getElementById('music-results').innerHTML='<iframe style="border-radius:10px;width:100%;height:'+h+'px;border:0" allow="autoplay; encrypted-media; clipboard-write" loading="lazy" src="https://open.spotify.com/embed/'+p.type+'/'+p.id+'?utm_source=generator"></iframe>';
-  document.getElementById('music-title').textContent='♪ Spotify (vista previa)';
-  toast('Reproductor de Spotify (previews). Para canciones completas usa el buscador 🔍.');
+  document.getElementById('music-title').textContent='♪ Spotify (preview)';
+  toast('Spotify player (previews). For full songs use the search 🔍.');
 }
 async function spotifyLoad(){
   const url=document.getElementById('music-sp').value.trim();
   const p=parseSpotify(url);
   const box=document.getElementById('music-results');
-  if(!p){ toast('Link de Spotify no válido'); return; }
+  if(!p){ toast('Invalid Spotify link'); return; }
   if(!window.__TAURI__||!window.__TAURI__.core){ spotifyEmbed(p); return; }
-  box.innerHTML='<div class="music-loading">Leyendo Spotify…</div>';
+  box.innerHTML='<div class="music-loading">Reading Spotify…</div>';
   let html=''; try{ html=await window.__TAURI__.core.invoke('fetch_text',{url:'https://open.spotify.com/embed/'+p.type+'/'+p.id}); }catch(e){}
   const tracks=extractSpotifyTracks(html);
   if(!tracks.length){ spotifyEmbed(p); return; }
-  box.innerHTML='<div class="music-loading">Preparando '+tracks.length+' temas (YouTube)…</div>';
+  box.innerHTML='<div class="music-loading">Preparing '+tracks.length+' tracks (YouTube)…</div>';
   musicQueue=[]; musicIdx=-1; let started=false;
   for(const t of tracks.slice(0,60)){
     let res=null; try{ res=await musicSearchApi((t.artist?t.artist+' ':'')+t.title); }catch(e){}
@@ -2178,9 +2178,9 @@ async function spotifyLoad(){
   if(!musicQueue.length){ spotifyEmbed(p); }
 }
 
-/* ── COPIAR MEZCLA (cronómetro) ── */
-function copyScramble(){ const t=(TM&&TM.scr&&TM.scr.join(' '))||''; if(!t){toast('Sin mezcla');return;}
-  try{ navigator.clipboard.writeText(t); toast('Mezcla copiada 📋'); }catch(e){ toast('No se pudo copiar'); } }
+/* ── COPY SCRAMBLE (timer) ── */
+function copyScramble(){ const t=(TM&&TM.scr&&TM.scr.join(' '))||''; if(!t){toast('No scramble');return;}
+  try{ navigator.clipboard.writeText(t); toast('Scramble copied 📋'); }catch(e){ toast('Could not copy'); } }
 
 /* ── LISTAS DE MÚSICA (guardar / renombrar / borrar; cloud o local) ── */
 function askText(title,initial){ return new Promise(res=>{
@@ -2197,33 +2197,33 @@ function musicListsSet(o){ storeSet('musicLists',o); }
 function renderMusicLists(sel){
   const o=musicLists(), el=document.getElementById('music-list-sel'); if(!el)return;
   const names=Object.keys(o);
-  el.innerHTML='<option value="">— Mis listas ('+names.length+') —</option>'+names.map(n=>`<option value="${escHtml(n)}"${n===sel?' selected':''}>${escHtml(n)}</option>`).join('');
+  el.innerHTML='<option value="">— My lists ('+names.length+') —</option>'+names.map(n=>`<option value="${escHtml(n)}"${n===sel?' selected':''}>${escHtml(n)}</option>`).join('');
 }
 async function musicListSave(){
-  if(!musicQueue.length){ toast('La cola está vacía'); return; }
-  const name=await askText('Nombre de la lista','');
+  if(!musicQueue.length){ toast('The queue is empty'); return; }
+  const name=await askText('List name','');
   if(!name) return;
   const o=musicLists(); o[name]=musicQueue.map(s=>({id:s.id,title:s.title,author:s.author,dur:s.dur}));
-  musicListsSet(o); renderMusicLists(name); toast('Lista guardada: '+name);
+  musicListsSet(o); renderMusicLists(name); toast('List saved: '+name);
 }
 function musicListLoad(){
   const name=document.getElementById('music-list-sel').value; if(!name) return;
-  const arr=musicLists()[name]; if(!arr||!arr.length){ toast('Lista vacía'); return; }
-  musicQueue=arr.slice(); musicIdx=-1; renderSpQueue(); musicPlayIdx(0); toast('Reproduciendo: '+name);
+  const arr=musicLists()[name]; if(!arr||!arr.length){ toast('Empty list'); return; }
+  musicQueue=arr.slice(); musicIdx=-1; renderSpQueue(); musicPlayIdx(0); toast('Playing: '+name);
 }
 async function musicListRename(){
-  const old=document.getElementById('music-list-sel').value; if(!old){ toast('Elige una lista'); return; }
-  const name=await askText('Nuevo nombre',old); if(!name||name===old) return;
-  const o=musicLists(); if(o[name]){ toast('Ya existe ese nombre'); return; }
-  o[name]=o[old]; delete o[old]; musicListsSet(o); renderMusicLists(name); toast('Renombrada');
+  const old=document.getElementById('music-list-sel').value; if(!old){ toast('Choose a list'); return; }
+  const name=await askText('New name',old); if(!name||name===old) return;
+  const o=musicLists(); if(o[name]){ toast('That name already exists'); return; }
+  o[name]=o[old]; delete o[old]; musicListsSet(o); renderMusicLists(name); toast('Renamed');
 }
 function musicListDelete(){
-  const name=document.getElementById('music-list-sel').value; if(!name){ toast('Elige una lista'); return; }
-  const o=musicLists(); delete o[name]; musicListsSet(o); renderMusicLists(''); toast('Lista borrada');
+  const name=document.getElementById('music-list-sel').value; if(!name){ toast('Choose a list'); return; }
+  const o=musicLists(); delete o[name]; musicListsSet(o); renderMusicLists(''); toast('List deleted');
 }
 
 /* ── ACTUALIZACIONES (manifiesto en Firestore, gestionado in-app) ── */
-const APP_VERSION='1.5.4';   // respaldo si Tauri no puede dar la versión real
+const APP_VERSION='1.6.0';   // fallback if Tauri cannot give the real version
 let curVersionCache=null;
 async function getCurrentVersion(){
   if(curVersionCache) return curVersionCache;
@@ -2235,30 +2235,30 @@ function verGt(a,b){ const pa=String(a).split('.').map(n=>parseInt(n,10)||0), pb
 async function checkForUpdate(manual){
   const cur=await getCurrentVersion();
   const vEl=document.getElementById('set-version'); if(vEl)vEl.textContent='v'+cur;
-  if(!window.RKAdmin){ if(manual)toast('Cargando módulo… reintenta'); return; }
+  if(!window.RKAdmin){ if(manual)toast('Loading module… try again'); return; }
   const info=await RKAdmin.getAppUpdate();
-  if(!info||!info.version){ if(manual)toast('Aún no hay actualizaciones publicadas'); return; }
+  if(!info||!info.version){ if(manual)toast('No updates published yet'); return; }
   if(verGt(info.version,cur)){
     let skipped=null; try{skipped=localStorage.getItem('rk_skipUpd');}catch(e){}
     if(!manual && !info.mandatory && skipped===info.version) return;
     showUpdateModal(info,cur);
-  } else if(manual){ toast('✅ Estás en la última versión (v'+cur+')'); }
+  } else if(manual){ toast('✅ You are on the latest version (v'+cur+')'); }
 }
 function showUpdateModal(info,cur){
   const m=document.getElementById('update-modal');
   document.getElementById('upd-sub').innerHTML='v'+cur+' → <b>v'+escHtml(info.version)+'</b>'+(info.notes?'<br><span style="font-size:12px;color:var(--muted)">'+escHtml(info.notes)+'</span>':'');
   const yes=document.getElementById('upd-yes'), no=document.getElementById('upd-no'), st=document.getElementById('upd-status');
   no.style.display=info.mandatory?'none':'';
-  yes.disabled=false; yes.textContent='Actualizar'; st.textContent='';
+  yes.disabled=false; yes.textContent='Update'; st.textContent='';
   m.classList.add('show');
   yes.onclick=async ()=>{
-    if(!info.url){ st.textContent='⚠ No hay enlace de descarga publicado.'; return; }
+    if(!info.url){ st.textContent='⚠ No download link published.'; return; }
     const inv=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke;
-    if(!inv){ st.textContent='⚠ Actualización automática no disponible aquí.'; return; }
-    yes.disabled=true; st.style.color='var(--muted)'; st.textContent='⬇ Descargando instalador…';
+    if(!inv){ st.textContent='⚠ Automatic update not available here.'; return; }
+    yes.disabled=true; st.style.color='var(--muted)'; st.textContent='⬇ Downloading installer…';
     try{
       const path=await inv('download_update',{url:info.url});
-      st.textContent='⚙ Instalando y reiniciando… la app se cerrará.';
+      st.textContent='⚙ Installing and restarting… the app will close.';
       try{localStorage.removeItem('rk_skipUpd');}catch(e){}
       await inv('run_installer',{path});     // instala en silencio y cierra/relanza
     }catch(e){
@@ -2284,9 +2284,9 @@ async function adminPublish(){
   const url=document.getElementById('adm-url').value.trim();
   const notes=document.getElementById('adm-notes').value.trim();
   const mandatory=document.getElementById('adm-mand').checked;
-  if(!version){ st.textContent='Pon una versión'; return; }
-  st.textContent='Publicando…';
-  try{ await RKAdmin.setAppUpdate({version,url,notes,mandatory}); st.textContent='✅ Publicada v'+version; toast('Actualización publicada'); }
+  if(!version){ st.textContent='Enter a version'; return; }
+  st.textContent='Publishing…';
+  try{ await RKAdmin.setAppUpdate({version,url,notes,mandatory}); st.textContent='✅ Published v'+version; toast('Update published'); }
   catch(e){ st.textContent='⚠ '+(e&&e.message||e); }
 }
 window.addEventListener('rk-auth',()=>{ adminRefresh(); try{ renderMusicLists(document.getElementById('music-list-sel').value); }catch(e){} });
